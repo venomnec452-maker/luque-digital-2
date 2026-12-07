@@ -20,7 +20,10 @@ import {
   UserCheck,
   BookOpen,
   Network,
-  TrafficCone
+  TrafficCone,
+  X,
+  Download,
+  Eye
 } from 'lucide-react';
 
 import Header from './components/Header.jsx';
@@ -46,6 +49,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [selectedService, setSelectedService] = useState(null);
+  const [manualModalOpen, setManualModalOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const searchInputRef = useRef(null);
@@ -293,15 +297,15 @@ export default function App() {
                       Descripciones de las actividades que desarrollan cada puesto en todas las unidades
                       misionales y de asesoramiento de la Municipalidad de Luque.
                     </p>
-                    <a
+                    <button
+                      type="button"
                       className="btn-link"
-                      href="https://www.luque.gov.py/wp-content/uploads/2019/09/MANUAL-DE-FUNCIONES.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      onClick={() => setManualModalOpen(true)}
+                      style={{ background: 'transparent', border: 0, padding: 0, cursor: 'pointer' }}
                     >
                       <span>VER MANUAL</span>
                       <span className="arrow-sym">→</span>
-                    </a>
+                    </button>
                   </div>
 
                   <div className="card">
@@ -870,6 +874,84 @@ export default function App() {
           service={selectedService}
           onClose={() => setSelectedService(null)}
         />
+      )}
+
+      {/* Modal local del Manual de Funciones */}
+      {manualModalOpen && (
+        <div
+          className="resolucion-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="manual-funciones-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setManualModalOpen(false);
+          }}
+        >
+          <div className="resolucion-modal-container gestion-detail-modal">
+            <div className="resolucion-modal-header">
+              <div>
+                <span style={{ background: '#f5a623', color: '#0b2265', fontWeight: '800', fontSize: '0.74rem', padding: '3px 9px', borderRadius: '4px', textTransform: 'uppercase' }}>
+                  DOCUMENTO INSTITUCIONAL
+                </span>
+                <h3 id="manual-funciones-title">Manual de Funciones de la Municipalidad de Luque</h3>
+              </div>
+              <button
+                type="button"
+                className="resolucion-modal-close"
+                onClick={() => setManualModalOpen(false)}
+                aria-label="Cerrar Manual de Funciones"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="resolucion-modal-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
+                <span style={{ fontSize: '0.86rem', color: '#475569', fontWeight: 600 }}>
+                  Descripciones de cargos y funciones — Repositorio local del portal
+                </span>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  <a
+                    href="./documentos/manual-de-funciones.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-source-doc"
+                  >
+                    <Eye size={14} />
+                    <span>Abrir PDF en pestaña</span>
+                  </a>
+                  <a
+                    href="./documentos/manual-de-funciones.pdf"
+                    download="Manual_de_Funciones_Municipalidad_Luque.pdf"
+                    className="btn-download-doc"
+                  >
+                    <Download size={14} />
+                    <span>Descargar PDF</span>
+                  </a>
+                </div>
+              </div>
+              <div className="gestion-pdf-viewer-frame">
+                <iframe
+                  src="./documentos/manual-de-funciones.pdf"
+                  title="Manual de Funciones de la Municipalidad de Luque"
+                  style={{ width: '100%', height: '500px', border: 0, display: 'block' }}
+                />
+              </div>
+            </div>
+            <div className="modal-footer" style={{ padding: '1rem 1.5rem', background: '#f8fafc', borderTop: '1px solid #e2e8f0', marginTop: 0 }}>
+              <button type="button" className="btn btn-outline-dark" onClick={() => setManualModalOpen(false)}>
+                Cerrar
+              </button>
+              <a
+                href="./documentos/manual-de-funciones.pdf"
+                download="Manual_de_Funciones_Municipalidad_Luque.pdf"
+                className="btn btn-navy"
+              >
+                <Download size={15} />
+                <span>Descargar Manual de Funciones</span>
+              </a>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Botón flotante para volver arriba */}

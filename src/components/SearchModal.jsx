@@ -15,7 +15,7 @@ const popularKeywords = [
 ];
 
 const directDocuments = [
-  { title: 'Manual de Funciones', href: 'https://www.luque.gov.py/manual-de-funciones/', type: 'Manual institucional' },
+  { title: 'Manual de Funciones', href: './documentos/manual-de-funciones.pdf', type: 'Manual institucional (PDF Local)' },
   { title: 'Organigrama Municipal', href: 'https://www.luque.gov.py/organigrama-municipal/', type: 'Estructura directiva' },
   { title: 'Ordenanza de Tránsito 05/2024', href: 'https://www.luque.gov.py/ordenanza-de-transito/', type: 'Normativa vial' },
   { title: 'Consejo del FONACIDE', href: '#fonacide/plan-obras-priorizadas', type: 'Transparencia y Fondos' },

@@ -222,6 +222,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
   const [resSearch, setResSearch] = useState('');
   const [resYearFilter, setResYearFilter] = useState('todas');
   const [resCategory, setResCategory] = useState('Todas');
+  const [selectedOrdModal, setSelectedOrdModal] = useState(null);
   const [selectedResModal, setSelectedResModal] = useState(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [complaintForm, setComplaintForm] = useState({
@@ -234,7 +235,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
     detalle: '',
   });
 
-  // Las 16 Ordenanzas Oficiales de la Municipalidad de Luque extraídas del portal institucional
+  // Las 16 Ordenanzas Oficiales de la Municipalidad de Luque almacenadas localmente en el repositorio
   const ordenanzas = [
     {
       id: 'ord-09-2025',
@@ -244,8 +245,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'POR LA CUAL SE ESTABLECE EL PLAN DE ORDENAMIENTO URBANO Y TERRITORIAL DEL MUNICIPIO DE LUQUE',
       categoria: 'Planificación Urbana y Obras',
       anio: '2025',
-      fileUrl: '/ordenanzas/ordenanza-09-2025-pout.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/ORD-09.2025-POUT.pdf',
+      fileUrl: './ordenanzas/ordenanza-09-2025-pout.pdf',
       fileType: 'PDF Oficial',
       fileSize: '42.4 MB',
       descripcion: 'Establece las directrices y normativas del Plan de Ordenamiento Urbano y Territorial (POUT) de Luque, zonificación urbana, coeficientes de edificabilidad y protección de áreas verdes.',
@@ -258,8 +258,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'LA CUAL APRUEBA EL REGLAMENTO GENERAL DE TRANSITO DE LA CIUDAD DE LUQUE',
       categoria: 'Tránsito y Transporte',
       anio: '2024',
-      fileUrl: '/ordenanzas/ordenanza-05-2024-reglamento-transito.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ORDENANZA-MUNICIPAL-N%C2%B0-5-2024.pdf',
+      fileUrl: './ordenanzas/ordenanza-05-2024-reglamento-transito.pdf',
       fileType: 'PDF Oficial',
       fileSize: '394 KB',
       descripcion: 'Aprueba el reglamento general de tránsito de la ciudad de Luque: circulación vial, señalización, estacionamiento medido, sentido de calles y régimen de sanciones.',
@@ -272,8 +271,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'POR LA CUAL SE REGLAMENTA LA CONSTITUCIÓN, FUNCIONAMIENTO Y DURACIÓN DE LAS COMISIONES VECINALES DENTRO DEL MUNICIPIO DE LUQUE',
       categoria: 'Participación Ciudadana',
       anio: '2024',
-      fileUrl: '/ordenanzas/ordenanza-06-2024-comisiones-vecinales.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/ordenanza-06_2024.pdf',
+      fileUrl: './ordenanzas/ordenanza-06-2024-comisiones-vecinales.pdf',
       fileType: 'PDF Oficial',
       fileSize: '8.5 MB',
       descripcion: 'Reglamenta los requisitos para la asamblea constitutiva, funcionamiento democrático, personería municipal, duración de mandatos y rendición de cuentas de las comisiones vecinales barriales.',
@@ -286,8 +284,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'QUE REGLAMENTA LA PLANTACIÓN Y GESTIÓN DE ÁRBOLES EN VEREDAS',
       categoria: 'Medio Ambiente',
       anio: '2023',
-      fileUrl: '/ordenanzas/ordenanza-11-2023-arbolado-veredas.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Ordenanza-11-2023-Arbolado-en-Veredas.pdf',
+      fileUrl: './ordenanzas/ordenanza-11-2023-arbolado-veredas.pdf',
       fileType: 'PDF Oficial',
       fileSize: '1.8 MB',
       descripcion: 'Normativa ambiental que regula las especies nativas aptas para veredas, distancias mínimas a cordones e infraestructura eléctrica, prohibición de especies destructivas y régimen sancionatorio.',
@@ -300,8 +297,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'SOBRE REAJUSTE DE TARIFAS POR EL SERVICIO DE RECOLECCIÓN DE TRANSPORTE Y DISPOSICIÓN FINAL DE RESIDUOS SÓLIDOS URBANOS EN LA CIUDAD DE LUQUE',
       categoria: 'Servicios Urbanos',
       anio: '2022',
-      fileUrl: '/ordenanzas/ordenanza-21-2022-residuos-solidos.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/ORDENANZA-21-2022-PG1-1.pdf',
+      fileUrl: './ordenanzas/ordenanza-21-2022-residuos-solidos.pdf',
       fileType: 'PDF Oficial',
       fileSize: '1.2 MB',
       descripcion: 'Actualiza el esquema tarifario municipal por el servicio de recolección de residuos domiciliarios y comerciales, transporte y tratamiento en disposición final.',
@@ -314,8 +310,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'POR LA CUAL SE REGULA LA EMISIÓN DE RUIDOS MOLESTOS Y VIBRACIONES EN LA CIUDAD DE LUQUE',
       categoria: 'Medio Ambiente',
       anio: '2022',
-      fileUrl: '/ordenanzas/ordenanza-11-2022-ruidos-molestos.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Ordenanza-11-2022-pg1.pdf',
+      fileUrl: './ordenanzas/ordenanza-11-2022-ruidos-molestos.pdf',
       fileType: 'PDF Oficial',
       fileSize: '1.5 MB',
       descripcion: 'Fija los decibeles máximos permitidos en zonas residenciales, mixtas e industriales, control acústico nocturno y régimen de sanciones por polución sonora.',
@@ -328,8 +323,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'POR LA CUAL SE REGLAMENTA EL SUMARIO ADMINISTRATIVO POR QUEMA IRREGULAR DE TODO TIPO DE BASURA',
       categoria: 'Medio Ambiente',
       anio: '2017',
-      fileUrl: '/ordenanzas/ordenanza-14-2017-quema-basura.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Ord.-14-17-Quema-de-basura.pdf',
+      fileUrl: './ordenanzas/ordenanza-14-2017-quema-basura.pdf',
       fileType: 'PDF Oficial',
       fileSize: '893 KB',
       descripcion: 'Establece el procedimiento sumarial ante el Juzgado de Faltas y fuertes sanciones económicas contra personas y comercios que quemen basura a cielo abierto.',
@@ -342,8 +336,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'MODIFICACIÓN PARCIAL Y AMPLIACIÓN DEL ART. 10 DE LA ORDENANZA 15/2013',
       categoria: 'Comercio y Seguridad',
       anio: '2017',
-      fileUrl: '/ordenanzas/ordenanza-03-2017-modificacion-combustibles.jpeg',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/WhatsApp-Image-2024-10-18-at-9.57.23-AM.jpeg',
+      fileUrl: './ordenanzas/ordenanza-03-2017-modificacion-combustibles.jpeg',
       fileType: 'Escaneo Oficial (JPG)',
       fileSize: '299 KB',
       descripcion: 'Modifica y amplía las distancias y condiciones técnicas de seguridad requeridas para la habilitación de nuevas estaciones de servicios y expendio de combustibles.',
@@ -356,8 +349,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'PROTECCIÓN DEL ARBOLADO DEL MUNICIPIO DE LUQUE',
       categoria: 'Medio Ambiente',
       anio: '2016',
-      fileUrl: '/ordenanzas/ordenanza-20-2016-proteccion-arbolado.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Ordenenza-20-2016-Tala-y-Poda-sin-permiso.pdf',
+      fileUrl: './ordenanzas/ordenanza-20-2016-proteccion-arbolado.pdf',
       fileType: 'PDF Oficial',
       fileSize: '2.5 MB',
       descripcion: 'Protege el patrimonio arbóreo del municipio de Luque, prohibiendo la tala, poda severa o eliminación de árboles en áreas públicas o privadas sin autorización previa.',
@@ -370,8 +362,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'REGULACIÓN DE CONTAMINANTES ATRIBUIDOS A LAS DESCARGAS DE RESIDUOS LÍQUIDOS A CUERPOS DE AGUA SUPERFICIALES, RED DE ALCANTARILLADO E INFILTRACIÓN DE TERRENO',
       categoria: 'Medio Ambiente',
       anio: '2016',
-      fileUrl: '/ordenanzas/ordenanza-13-2016-residuos-liquidos-aguas.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/ORDENANZA-13-16-PG1.pdf',
+      fileUrl: './ordenanzas/ordenanza-13-2016-residuos-liquidos-aguas.pdf',
       fileType: 'PDF Oficial',
       fileSize: '1.6 MB',
       descripcion: 'Control de parámetros fisicoquímicos y prohibición de descarga de contaminantes a arroyos, cuencas hídricas del municipio, alcantarillado sanitario e infiltración.',
@@ -384,8 +375,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'SISTEMA DE PREVENCIÓN Y ATENCIÓN DE EMERGENCIAS Y DESASTRES DE LA CIUDAD DE LUQUE',
       categoria: 'Gestión de Riesgos',
       anio: '2014',
-      fileUrl: '/ordenanzas/ordenanza-52-2014-sistema-emergencias.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/ORDENANZA-52-20014-SISTEMA-DE-PREVENSION-EMERGENCIA.pdf',
+      fileUrl: './ordenanzas/ordenanza-52-2014-sistema-emergencias.pdf',
       fileType: 'PDF Oficial',
       fileSize: '746 KB',
       descripcion: 'Marco institucional de contingencia, comités de emergencia barriales y coordinación comunal con Bomberos Voluntarios y Cruz Roja ante desastres naturales.',
@@ -398,8 +388,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'SOBRE DESINFECCIÓN DE LOCALES COMERCIALES, INDUSTRIALES, PROFESIONALES, VEHICULOS DE SERVICIO DE TRANSPORTE PÚBLICO DE PASAJEROS Y LOCALES DE ESPECTACULOS PÚBLICOS',
       categoria: 'Salubridad e Higiene',
       anio: '2013',
-      fileUrl: '/ordenanzas/ordenanza-28-2013-desinfeccion-locales.jpg',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/a316f8e5-0e27-45b0-a0a9-5a2a00b367b0.jpg',
+      fileUrl: './ordenanzas/ordenanza-28-2013-desinfeccion-locales.jpg',
       fileType: 'Escaneo Oficial (JPG)',
       fileSize: '320 KB',
       descripcion: 'Obligatoriedad de desinfección, fumigación y desratización periódica en locales comerciales, colectivos del transporte público y sitios de concurrencia masiva.',
@@ -412,8 +401,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'FUNCIONAMIENTO DE LAS GOMERIAS EN LA CIUDAD DE LUQUE',
       categoria: 'Comercio y Seguridad',
       anio: '2013',
-      fileUrl: '/ordenanzas/ordenanza-20-2013-gomerias.jpg',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/625d77e3-f5ea-4c29-b915-7e007dea9d28.jpg',
+      fileUrl: './ordenanzas/ordenanza-20-2013-gomerias.jpg',
       fileType: 'Escaneo Oficial (JPG)',
       fileSize: '307 KB',
       descripcion: 'Normas sanitarias de acopio techado de cubiertas en gomerías para prevenir criaderos de vectores del dengue y condiciones de seguridad laboral en talleres.',
@@ -426,8 +414,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'QUE REGLAMENTA LA IMPLANTACIÓN, INSTRALACIÓN Y HABILITACIÓN DE LOS LOCALES DESTINADOS A LA PROVISIÓN,MANIPULEO, ALMACENAMIENTO Y COMERCIALIZACIÓN DE COMBUSTIBLES LÍQUIDOS Y/O GASEOSOS, LUBRICANTES Y ADITIVOS',
       categoria: 'Comercio y Seguridad',
       anio: '2013',
-      fileUrl: '/ordenanzas/ordenanza-15-2013-estaciones-combustibles.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/IMG_5669.pdf',
+      fileUrl: './ordenanzas/ordenanza-15-2013-estaciones-combustibles.pdf',
       fileType: 'PDF Oficial',
       fileSize: '3.9 MB',
       descripcion: 'Reglamenta la localización, almacenamiento, medidas contra incendios y manipuleo de hidrocarburos, lubricantes y gases inflamables.',
@@ -440,8 +427,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'POR LA CUAL SE REGLAMENTA LA CONCESIÓN,EXPLOTACIÓN, PRESTACIÓN DE SERVICIOS Y CANCELACIÓN DE ITINERARIOS DEL TRANSPORTE PÚBLICO DE PASAJERPS, EN LA JURISDICCIÓN DE LA CIUDAD DE LUQUE',
       categoria: 'Tránsito y Transporte',
       anio: '2003',
-      fileUrl: '/ordenanzas/ordenanza-17-2003-transporte-publico.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/CamScanner-31-10-2024-11.27.pdf',
+      fileUrl: './ordenanzas/ordenanza-17-2003-transporte-publico.pdf',
       fileType: 'PDF Oficial',
       fileSize: '8.8 MB',
       descripcion: 'Reglamentación del sistema de transporte colectivo de pasajeros dentro de la jurisdicción municipal: itinerarios, pliegos, inspección vehicular y sanciones.',
@@ -454,8 +440,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       tituloCompleto: 'POR LA CUAL SE REGLAMENTA LA ACTIVIDAD EDILICIA DE LA CIUDAD DE LUQUE Y SE ESTABLECE NORMAS TÉCNICAS DE SEGURIDAD, CONFORT, FUNCIONALIDAD Y ESTÉTICA',
       categoria: 'Planificación Urbana y Obras',
       anio: '1993',
-      fileUrl: '/ordenanzas/ordenanza-08-1993-actividad-edilicia.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/1712245612_8_Ord.N8-93pag.1.pdf',
+      fileUrl: './ordenanzas/ordenanza-08-1993-actividad-edilicia.pdf',
       fileType: 'PDF Oficial',
       fileSize: '1.7 MB',
       descripcion: 'Código edilicio fundacional: normas técnicas de seguridad de estructuras, retiros de fachada, ventilación, prevención contra siniestros y condiciones de habitabilidad.',
@@ -505,8 +490,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2026',
       anio: '2026',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2026.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2026-RESOLUCIONES-LEY-7089-23.pdf',
+      fileUrl: './resoluciones/compendio-resoluciones-2026.pdf',
       fileType: 'PDF Oficial',
       fileSize: '3.2 MB',
       fecha: '15 de Enero de 2026',
@@ -523,8 +507,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2026',
       anio: '2026',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2026.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2026-RESOLUCIONES-LEY-7089-23.pdf',
+      fileUrl: './resoluciones/compendio-resoluciones-2026.pdf',
       fileType: 'PDF Oficial',
       fileSize: '3.2 MB',
       fecha: '28 de Enero de 2026',
@@ -541,8 +524,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2026',
       anio: '2026',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2026.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2026-RESOLUCIONES-LEY-7089-23.pdf',
+      fileUrl: './resoluciones/compendio-resoluciones-2026.pdf',
       fileType: 'PDF Oficial',
       fileSize: '3.2 MB',
       fecha: '10 de Enero de 2026',
@@ -559,8 +541,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2026',
       anio: '2026',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2026.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2026-RESOLUCIONES-LEY-7089-23.pdf',
+      fileUrl: './resoluciones/compendio-resoluciones-2026.pdf',
       fileType: 'PDF Oficial',
       fileSize: '3.2 MB',
       fecha: '05 de Enero de 2026',
@@ -577,8 +558,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2026',
       anio: '2024–2026',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/resolucion-06-2024-administrador-contratos.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Resolucion-6-2024.pdf',
+      fileUrl: './resoluciones/resolucion-06-2024-administrador-contratos.pdf',
       fileType: 'PDF Oficial',
       fileSize: '674 KB',
       fecha: 'Vigencia Plurianual 2024-2026',
@@ -597,8 +577,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2025.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2025-RESOLUCIONES-LEY-7089-2023.pdf',
+      fileUrl: './resoluciones/compendio-resoluciones-2025.pdf',
       fileType: 'PDF Oficial',
       fileSize: '2.6 MB',
       fecha: '18 de Noviembre de 2025',
@@ -615,8 +594,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/resolucion-03-2024-contrataciones.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Resolucion-3-24.pdf',
+      fileUrl: './resoluciones/resolucion-03-2024-contrataciones.pdf',
       fileType: 'PDF Oficial',
       fileSize: '8.6 MB',
       fecha: '24 de Septiembre de 2025',
@@ -633,8 +611,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2025.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2025-RESOLUCIONES-LEY-7089-2023.pdf',
+      fileUrl: './resoluciones/compendio-resoluciones-2025.pdf',
       fileType: 'PDF Oficial',
       fileSize: '2.6 MB',
       fecha: '12 de Agosto de 2025',
@@ -651,8 +628,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/ejecucion-ingresos-cuatrimestre.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Ejecucion-de-Ingreso-Primer-Cuatrimestre.pdf',
+      fileUrl: './resoluciones/ejecucion-ingresos-cuatrimestre.pdf',
       fileType: 'PDF Oficial',
       fileSize: '211 KB',
       fecha: '15 de Julio de 2025',
@@ -669,8 +645,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2024–2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/resolucion-04-2024-pac.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Resolucion-4-2024.pdf',
+      fileUrl: './resoluciones/resolucion-04-2024-pac.pdf',
       fileType: 'PDF Oficial',
       fileSize: '749 KB',
       fecha: 'Aprobación PAC Municipal',
@@ -687,8 +662,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2024–2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/resolucion-02-2024-comision-suministros.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Resolucion-2-24.pdf',
+      fileUrl: './resoluciones/resolucion-02-2024-comision-suministros.pdf',
       fileType: 'PDF Oficial',
       fileSize: '1.08 MB',
       fecha: 'Conformación de Comisión',
@@ -705,8 +679,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2024–2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/resolucion-03-2024-contrataciones.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Resolucion-3-24.pdf',
+      fileUrl: './resoluciones/resolucion-03-2024-contrataciones.pdf',
       fileType: 'PDF Oficial',
       fileSize: '8.59 MB',
       fecha: 'Reglamentación Normativa',
@@ -723,10 +696,9 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2024–2025',
       tipo: 'Administrativa',
-      fileUrl: '/resoluciones/compendio-resoluciones-2025.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/Resolucion-331.pdf',
+      fileUrl: './resoluciones/resolucion-331-2024-las-residentas.pdf',
       fileType: 'PDF Oficial',
-      fileSize: '2.6 MB',
+      fileSize: '655 KB',
       fecha: 'Reconocimiento Comunal',
       dependencia: 'Dirección de Participación Ciudadana',
       descripcion: 'Otorga personería vecinal municipal para canalizar pedidos barriales, empedrados y plazas en la 1ª Compañía Campo Grande.',
@@ -743,8 +715,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2026',
       anio: '2026',
       tipo: 'Especial',
-      fileUrl: '/resoluciones/altas-y-bajas-2026-ley-7089.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2026-RESOLUCIONES-LEY-7089-23.pdf',
+      fileUrl: './resoluciones/altas-y-bajas-2026-ley-7089.pdf',
       fileType: 'PDF Oficial Firmado',
       fileSize: '3.2 MB',
       fecha: 'Ejercicio Fiscal 2026',
@@ -761,8 +732,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2025',
       tipo: 'Especial',
-      fileUrl: '/resoluciones/altas-y-bajas-2025-ley-7089.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2025-RESOLUCIONES-LEY-7089-2023.pdf',
+      fileUrl: './resoluciones/altas-y-bajas-2025-ley-7089.pdf',
       fileType: 'PDF Oficial Firmado',
       fileSize: '2.6 MB',
       fecha: 'Ejercicio Fiscal 2025',
@@ -779,10 +749,9 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
       ejercicio: '2025',
       anio: '2024–2025',
       tipo: 'Especial',
-      fileUrl: '/resoluciones/altas-y-bajas-2025-ley-7089.pdf',
-      oficialUrl: 'https://www.luque.gov.py/wp-content/uploads/2019/09/RESOLUCION-I.M-N°-3366-2024.pdf',
+      fileUrl: './resoluciones/resolucion-3366-2024-organigrama.pdf',
       fileType: 'PDF Oficial',
-      fileSize: '4.2 MB',
+      fileSize: '782 KB',
       fecha: 'Estructura Vigente',
       dependencia: 'Gabinete Municipal',
       descripcion: 'Disposición fundamental que delimita las líneas jerárquicas, atribuciones y cargos de dirección y jefaturas del Gobierno Municipal de Luque.',
@@ -1066,10 +1035,10 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                     </div>
                   </div>
                   <div className="ord-stat-item">
-                    <ExternalLink size={22} className="ord-stat-icon" />
+                    <FolderOpen size={22} className="ord-stat-icon" />
                     <div>
-                      <strong>Acceso Directo y Fuente</strong>
-                      <span>Copias de descarga local y enlace a servidor oficial</span>
+                      <strong>Repositorio Local Directo</strong>
+                      <span>Visualización y descarga dentro del portal municipal</span>
                     </div>
                   </div>
                 </div>
@@ -1149,25 +1118,24 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                             </td>
                             <td>
                               <div className="ord-actions-stack">
+                                <button
+                                  type="button"
+                                  className="btn-download-doc"
+                                  style={{ background: '#0b2265', color: '#ffffff', border: 'none', cursor: 'pointer' }}
+                                  onClick={() => setSelectedOrdModal(ord)}
+                                  title={`Visualizar ${ord.numero} dentro del portal`}
+                                >
+                                  <Eye size={14} />
+                                  <span>Visualizar</span>
+                                </button>
                                 <a
                                   href={ord.fileUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
+                                  download
                                   className="btn-download-doc"
-                                  title={`Abrir y descargar copia digitalizada de ${ord.numero}`}
+                                  title={`Descargar copia digitalizada de ${ord.numero}`}
                                 >
                                   <Download size={14} />
                                   <span>Descargar {ord.fileType.includes('PDF') ? 'PDF' : 'Doc'}</span>
-                                </a>
-                                <a
-                                  href={ord.oficialUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="btn-source-doc"
-                                  title="Ver archivo original en servidor oficial luque.gov.py"
-                                >
-                                  <ExternalLink size={12} />
-                                  <span>Fuente Oficial</span>
                                 </a>
                               </div>
                             </td>
@@ -1192,6 +1160,106 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                     >
                       Restablecer Filtros
                     </button>
+                  </div>
+                )}
+
+                {/* MODAL LOCAL DE VISUALIZACIÓN DE ORDENANZA */}
+                {selectedOrdModal && (
+                  <div
+                    className="resolucion-modal-backdrop"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="ordenanza-modal-title"
+                    onClick={(e) => {
+                      if (e.target === e.currentTarget) setSelectedOrdModal(null);
+                    }}
+                  >
+                    <div className="resolucion-modal-container gestion-detail-modal">
+                      <div className="resolucion-modal-header">
+                        <div>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <span style={{ background: '#f5a623', color: '#0b2265', fontWeight: '800', fontSize: '0.75rem', padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>
+                              {selectedOrdModal.numero}
+                            </span>
+                            <span style={{ background: 'rgba(255,255,255,0.2)', color: '#ffffff', fontSize: '0.75rem', padding: '3px 8px', borderRadius: '4px' }}>
+                              {selectedOrdModal.categoria} · Año {selectedOrdModal.anio}
+                            </span>
+                          </div>
+                          <h3 id="ordenanza-modal-title">{selectedOrdModal.titulo}</h3>
+                        </div>
+                        <button
+                          type="button"
+                          className="resolucion-modal-close"
+                          onClick={() => setSelectedOrdModal(null)}
+                          aria-label="Cerrar modal"
+                        >
+                          <X size={20} />
+                        </button>
+                      </div>
+
+                      <div className="resolucion-modal-body">
+                        <div className="resolucion-decreto-box">
+                          <h4>Texto de Ordenanza</h4>
+                          <p>{selectedOrdModal.tituloCompleto}</p>
+                        </div>
+
+                        <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, marginBottom: '1rem' }}>
+                          {selectedOrdModal.descripcion}
+                        </p>
+
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
+                          <h4 style={{ fontSize: '0.9rem', color: '#0b2265', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px', margin: 0 }}>
+                            <FileText size={16} /> Visor Digital Local ({selectedOrdModal.fileType} · {selectedOrdModal.fileSize})
+                          </h4>
+                          <a
+                            href={selectedOrdModal.fileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-source-doc"
+                          >
+                            <Eye size={14} />
+                            <span>Abrir en pestaña</span>
+                          </a>
+                        </div>
+
+                        {selectedOrdModal.fileUrl.toLowerCase().endsWith('.pdf') ? (
+                          <div className="gestion-pdf-viewer-frame">
+                            <iframe
+                              src={selectedOrdModal.fileUrl}
+                              title={`Visor ${selectedOrdModal.numero}`}
+                              style={{ width: '100%', height: '480px', border: 0, display: 'block' }}
+                            />
+                          </div>
+                        ) : (
+                          <div className="gestion-pdf-viewer-frame" style={{ padding: '0.75rem', textAlign: 'center' }}>
+                            <img
+                              src={selectedOrdModal.fileUrl}
+                              alt={selectedOrdModal.titulo}
+                              style={{ maxWidth: '100%', maxHeight: '520px', margin: '0 auto', borderRadius: '6px' }}
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="resolucion-modal-footer">
+                        <a
+                          href={selectedOrdModal.fileUrl}
+                          download
+                          className="btn btn-gold"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                        >
+                          <Download size={16} />
+                          <span>Descargar Copia Digital ({selectedOrdModal.fileSize})</span>
+                        </a>
+                        <button
+                          type="button"
+                          className="btn btn-outline-navy"
+                          onClick={() => setSelectedOrdModal(null)}
+                        >
+                          Cerrar
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -1226,10 +1294,10 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                     </div>
                   </div>
                   <div className="ord-stat-item">
-                    <ExternalLink size={22} className="ord-stat-icon" />
+                    <FolderOpen size={22} className="ord-stat-icon" />
                     <div>
-                      <strong>Acceso y Servidor Oficial</strong>
-                      <span>Copias digitalizadas locales y servidor luque.gov.py</span>
+                      <strong>Repositorio Local Directo</strong>
+                      <span>Visualización y descarga dentro del portal municipal</span>
                     </div>
                   </div>
                 </div>
@@ -1259,7 +1327,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                         <span>Consultar Resoluciones 2026 ({resoluciones.filter((r) => r.ejercicio === '2026').length})</span>
                       </button>
                       <a
-                        href="/resoluciones/compendio-resoluciones-2026.pdf"
+                        href="./resoluciones/compendio-resoluciones-2026.pdf"
                         download="Compendio_Resoluciones_2026_Municipalidad_Luque.pdf"
                         className="btn-res-action secondary"
                       >
@@ -1267,13 +1335,13 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                         <span>Descargar Compendio 2026 (PDF)</span>
                       </a>
                       <a
-                        href="https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2026-RESOLUCIONES-LEY-7089-23.pdf"
+                        href="./resoluciones/altas-y-bajas-2026-ley-7089.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-res-action outline-gold"
                       >
-                        <ExternalLink size={14} />
-                        <span>Fuente Oficial</span>
+                        <Eye size={14} />
+                        <span>Abrir Altas y Bajas 2026 (PDF)</span>
                       </a>
                     </div>
                   </div>
@@ -1301,7 +1369,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                         <span>Consultar Resoluciones 2025 ({resoluciones.filter((r) => r.ejercicio === '2025').length})</span>
                       </button>
                       <a
-                        href="/resoluciones/compendio-resoluciones-2025.pdf"
+                        href="./resoluciones/compendio-resoluciones-2025.pdf"
                         download="Compendio_Resoluciones_2025_Municipalidad_Luque.pdf"
                         className="btn-res-action secondary"
                       >
@@ -1309,13 +1377,13 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                         <span>Descargar Compendio 2025 (PDF)</span>
                       </a>
                       <a
-                        href="https://www.luque.gov.py/wp-content/uploads/2026/03/ALTAS-Y-BAJAS-2025-RESOLUCIONES-LEY-7089-2023.pdf"
+                        href="./resoluciones/altas-y-bajas-2025-ley-7089.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-res-action outline-gold"
                       >
-                        <ExternalLink size={14} />
-                        <span>Fuente Oficial</span>
+                        <Eye size={14} />
+                        <span>Abrir Altas y Bajas 2025 (PDF)</span>
                       </a>
                     </div>
                   </div>
@@ -1333,20 +1401,16 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                     </p>
                     <div className="resolucion-actions-stack">
                       <a
-                        href="/resoluciones/altas-y-bajas-2026-ley-7089.pdf"
+                        href="./resoluciones/altas-y-bajas-2026-ley-7089.pdf"
                         download="Altas_y_Bajas_2026_Ley_7089_Luque.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="btn-res-action accent"
                       >
                         <Download size={15} />
                         <span>Descargar Altas y Bajas 2026 (PDF • 3.2 MB)</span>
                       </a>
                       <a
-                        href="/resoluciones/altas-y-bajas-2025-ley-7089.pdf"
+                        href="./resoluciones/altas-y-bajas-2025-ley-7089.pdf"
                         download="Altas_y_Bajas_2025_Ley_7089_Luque.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="btn-res-action secondary"
                       >
                         <Download size={15} />
@@ -1506,16 +1570,6 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                                   <Download size={14} />
                                   <span>Descargar PDF</span>
                                 </a>
-                                <a
-                                  href={res.oficialUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="btn-source-doc"
-                                  title="Ver archivo original en servidor oficial luque.gov.py"
-                                >
-                                  <ExternalLink size={12} />
-                                  <span>Fuente Oficial</span>
-                                </a>
                               </div>
                             </td>
                           </tr>
@@ -1639,14 +1693,14 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                       <span>Descargar Copia Digital ({selectedResModal.fileSize})</span>
                     </a>
                     <a
-                      href={selectedResModal.oficialUrl}
+                      href={selectedResModal.fileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-navy"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                     >
-                      <ExternalLink size={16} />
-                      <span>Fuente Oficial</span>
+                      <Eye size={16} />
+                      <span>Abrir PDF en pestaña</span>
                     </a>
                     <button
                       className="btn btn-outline-navy"
@@ -2089,20 +2143,16 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                   </div>
                   <div className="ley7089-actions">
                     <a
-                      href="/resoluciones/altas-y-bajas-2026-ley-7089.pdf"
+                      href="./resoluciones/altas-y-bajas-2026-ley-7089.pdf"
                       download="Altas_y_Bajas_2026_Ley_7089_Luque.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="btn btn-navy"
                     >
                       <Download size={15} />
                       <span>Descargar Altas y Bajas 2026 (PDF Oficial • 3.2 MB)</span>
                     </a>
                     <a
-                      href="/resoluciones/altas-y-bajas-2025-ley-7089.pdf"
+                      href="./resoluciones/altas-y-bajas-2025-ley-7089.pdf"
                       download="Altas_y_Bajas_2025_Ley_7089_Luque.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="btn btn-outline-navy"
                     >
                       <Download size={15} />
