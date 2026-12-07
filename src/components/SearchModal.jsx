@@ -18,7 +18,7 @@ const directDocuments = [
   { title: 'Manual de Funciones', href: 'https://www.luque.gov.py/manual-de-funciones/', type: 'Manual institucional' },
   { title: 'Organigrama Municipal', href: 'https://www.luque.gov.py/organigrama-municipal/', type: 'Estructura directiva' },
   { title: 'Ordenanza de Tránsito 05/2024', href: 'https://www.luque.gov.py/ordenanza-de-transito/', type: 'Normativa vial' },
-  { title: 'Consejo del FONACIDE', href: 'https://www.luque.gov.py/consejo-de-fonacide/', type: 'Transparencia y Fondos' },
+  { title: 'Consejo del FONACIDE', href: '#fonacide/plan-obras-priorizadas', type: 'Transparencia y Fondos' },
   { title: 'Presupuesto General', href: 'https://www.luque.gov.py/presupuesto-general/', type: 'Finanzas públicas' },
   { title: 'Denuncias O Consultas', href: 'https://www.luque.gov.py/formulario-transparencia/', type: 'Transparencia y Ciudadanía' },
   { title: 'Normativas Legales Vigentes', href: 'https://www.luque.gov.py/normativas-legales-vigentes/', type: 'Marco legal municipal' },
@@ -117,24 +117,28 @@ export default function SearchModal({ isOpen, onClose, onSelectService }) {
             {matchingDocs.length > 0 && (
               <div className="results-group">
                 <span className="results-group-title">Documentos y Normativas Oficiales</span>
-                {matchingDocs.map((doc) => (
-                  <a
-                    key={doc.title}
-                    href={doc.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="live-result-item"
-                  >
-                    <div className="live-result-info">
-                      <FileText size={16} className="live-icon" />
-                      <div>
-                        <b>{doc.title}</b>
-                        <small>{doc.type}</small>
+                {matchingDocs.map((doc) => {
+                  const isInternal = doc.href.startsWith('#');
+                  return (
+                    <a
+                      key={doc.title}
+                      href={doc.href}
+                      target={isInternal ? undefined : '_blank'}
+                      rel={isInternal ? undefined : 'noreferrer'}
+                      onClick={isInternal ? onClose : undefined}
+                      className="live-result-item"
+                    >
+                      <div className="live-result-info">
+                        <FileText size={16} className="live-icon" />
+                        <div>
+                          <b>{doc.title}</b>
+                          <small>{doc.type}</small>
+                        </div>
                       </div>
-                    </div>
-                    <ArrowUpRight size={16} />
-                  </a>
-                ))}
+                      <ArrowUpRight size={16} />
+                    </a>
+                  );
+                })}
               </div>
             )}
 

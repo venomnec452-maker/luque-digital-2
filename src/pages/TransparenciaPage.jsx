@@ -33,30 +33,30 @@ const fonacideReports = [
       {
         name: 'Primer Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Primer Cuatrimestre', '/fonacide/2024/Ejecucion-de-Ingreso-Primer-Cuatrimestre.pdf'],
-          ['Ejecución de Gastos Primer Cuatrimestre', '/fonacide/2024/Ejecucion-de-Gastos-Primer-Cuatrimestre-1.pdf'],
-          ['ANEXO B 01-08 al 30/04/2024', '/fonacide/2024/ANEXO.pdf'],
+          ['Ejecuciones de Ingreso Primer Cuatrimestre', './fonacide/2024/Ejecucion-de-Ingreso-Primer-Cuatrimestre.pdf'],
+          ['Ejecución de Gastos Primer Cuatrimestre', './fonacide/2024/Ejecucion-de-Gastos-Primer-Cuatrimestre-1.pdf'],
+          ['ANEXO B 01-08 al 30/04/2024', './fonacide/2024/ANEXO.pdf'],
         ],
       },
       {
         name: 'Segundo Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Segundo Cuatrimestre – FONAE', '/fonacide/2024/EPI_FONAE_2C.pdf'],
-          ['Ejecuciones de Ingreso Segundo Cuatrimestre – FONACIDE', '/fonacide/2024/EPI_FONACIDE_2C.pdf'],
-          ['Ejecución de Gastos Segundo Cuatrimestre – FONAE', '/fonacide/2024/EPG_FONAE_2C.pdf'],
-          ['Ejecución de Gastos Segundo Cuatrimestre – FONACIDE', '/fonacide/2024/EPG_FONACIDE_2C.pdf'],
-          ['ANEXO B 01-08 al 31/08/2024', '/fonacide/2024/LUQUE_SEGUNDO_CUATRIMESTRE_2024_B_01_08.pdf'],
+          ['Ejecuciones de Ingreso Segundo Cuatrimestre – FONAE', './fonacide/2024/EPI_FONAE_2C.pdf'],
+          ['Ejecuciones de Ingreso Segundo Cuatrimestre – FONACIDE', './fonacide/2024/EPI_FONACIDE_2C.pdf'],
+          ['Ejecución de Gastos Segundo Cuatrimestre – FONAE', './fonacide/2024/EPG_FONAE_2C.pdf'],
+          ['Ejecución de Gastos Segundo Cuatrimestre – FONACIDE', './fonacide/2024/EPG_FONACIDE_2C.pdf'],
+          ['ANEXO B 01-08 al 31/08/2024', './fonacide/2024/LUQUE_SEGUNDO_CUATRIMESTRE_2024_B_01_08.pdf'],
         ],
       },
       {
         name: 'Tercer Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Tercer Cuatrimestre – FONAE', '/fonacide/2024/3C_EPI_FONAE.pdf'],
-          ['Ejecuciones de Ingreso Tercer Cuatrimestre – FONACIDE', '/fonacide/2024/3C_EPI_FONACIDE.pdf'],
-          ['Ejecución de Gastos Tercer Cuatrimestre – FONAE', '/fonacide/2024/3C_EPG_FONAE.pdf'],
-          ['Ejecución de Gastos Tercer Cuatrimestre – FONACIDE', '/fonacide/2024/3C_EPG_FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 31/12/2024 FONAE', '/fonacide/2024/FONAE-LUQUE_TERCER_CUATRIMESTRE_2024_B_01_08.pdf'],
-          ['ANEXO B 01-08 al 31/12/2024 FONACIDE', '/fonacide/2024/LUQUE_TERCER_CUATRIMESTRE_2024_B_01_08.pdf'],
+          ['Ejecuciones de Ingreso Tercer Cuatrimestre – FONAE', './fonacide/2024/3C_EPI_FONAE.pdf'],
+          ['Ejecuciones de Ingreso Tercer Cuatrimestre – FONACIDE', './fonacide/2024/3C_EPI_FONACIDE.pdf'],
+          ['Ejecución de Gastos Tercer Cuatrimestre – FONAE', './fonacide/2024/3C_EPG_FONAE.pdf'],
+          ['Ejecución de Gastos Tercer Cuatrimestre – FONACIDE', './fonacide/2024/3C_EPG_FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 31/12/2024 FONAE', './fonacide/2024/FONAE-LUQUE_TERCER_CUATRIMESTRE_2024_B_01_08.pdf'],
+          ['ANEXO B 01-08 al 31/12/2024 FONACIDE', './fonacide/2024/LUQUE_TERCER_CUATRIMESTRE_2024_B_01_08.pdf'],
         ],
       },
     ],
@@ -67,25 +67,25 @@ const fonacideReports = [
       {
         name: 'Primer Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Primer Cuatrimestre', '/fonacide/2023/1C-EJECUCION-PRESUPUESTARIA-DE-INGRESOS-FONACIDE.pdf'],
-          ['Ejecución de Gastos Primer Cuatrimestre', '/fonacide/2023/1C-EJECUCION-PRESUPUESTARIA-DE-GASTOS-FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 30/04/2023', '/fonacide/2023/FON_LUQUE_PRIMER_CUATRIMESTRE_2023_B_01_08_.pdf'],
+          ['Ejecuciones de Ingreso Primer Cuatrimestre', './fonacide/2023/1C-EJECUCION-PRESUPUESTARIA-DE-INGRESOS-FONACIDE.pdf'],
+          ['Ejecución de Gastos Primer Cuatrimestre', './fonacide/2023/1C-EJECUCION-PRESUPUESTARIA-DE-GASTOS-FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 30/04/2023', './fonacide/2023/FON_LUQUE_PRIMER_CUATRIMESTRE_2023_B_01_08_.pdf'],
         ],
       },
       {
         name: 'Segundo Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Segundo Cuatrimestre', '/fonacide/2023/2C-EJECUCION-PRESUPUESTARIA-DE-INGRESOS-FONACIDE.pdf'],
-          ['Ejecución de Gastos Segundo Cuatrimestre', '/fonacide/2023/2C-EJECUCION-PRESUPUESTARIA-DE-GASTOS-FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 31/08/2023', '/fonacide/2023/2-FON_LUQUE_SEGUNDO_CUATRIMESTRE_2023_B_01_08_.pdf'],
+          ['Ejecuciones de Ingreso Segundo Cuatrimestre', './fonacide/2023/2C-EJECUCION-PRESUPUESTARIA-DE-INGRESOS-FONACIDE.pdf'],
+          ['Ejecución de Gastos Segundo Cuatrimestre', './fonacide/2023/2C-EJECUCION-PRESUPUESTARIA-DE-GASTOS-FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 31/08/2023', './fonacide/2023/2-FON_LUQUE_SEGUNDO_CUATRIMESTRE_2023_B_01_08_.pdf'],
         ],
       },
       {
         name: 'Tercer Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Tercer Cuatrimestre', '/fonacide/2023/3C_EJECUCIONES-PRESUPUESTARIAS-DE-INGRESOS-FONACIDE.pdf'],
-          ['Ejecución de Gastos Tercer Cuatrimestre', '/fonacide/2023/3C_EJECUCIONES-PRESUPUESTARIAS-DE-GASTOS-FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 31/12/2023', '/fonacide/2023/3-FON_LUQUE_TERCER_CUATRIMESTRE_2023_B_01_08_.pdf'],
+          ['Ejecuciones de Ingreso Tercer Cuatrimestre', './fonacide/2023/3C_EJECUCIONES-PRESUPUESTARIAS-DE-INGRESOS-FONACIDE.pdf'],
+          ['Ejecución de Gastos Tercer Cuatrimestre', './fonacide/2023/3C_EJECUCIONES-PRESUPUESTARIAS-DE-GASTOS-FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 31/12/2023', './fonacide/2023/3-FON_LUQUE_TERCER_CUATRIMESTRE_2023_B_01_08_.pdf'],
         ],
       },
     ],
@@ -96,25 +96,25 @@ const fonacideReports = [
       {
         name: 'Primer Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Primer Cuatrimestre', '/fonacide/2022/INGRESOS-FONACIDE.pdf'],
-          ['Ejecución de Gastos Primer Cuatrimestre', '/fonacide/2022/GASTOS-FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 30/04/2022', '/fonacide/2022/LUQUE_-PRIMER_CUATRIMESTRAL-_2022_B_01_08-FONACIDE.pdf'],
+          ['Ejecuciones de Ingreso Primer Cuatrimestre', './fonacide/2022/INGRESOS-FONACIDE.pdf'],
+          ['Ejecución de Gastos Primer Cuatrimestre', './fonacide/2022/GASTOS-FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 30/04/2022', './fonacide/2022/LUQUE_-PRIMER_CUATRIMESTRAL-_2022_B_01_08-FONACIDE.pdf'],
         ],
       },
       {
         name: 'Segundo Cuatrimestre',
         documents: [
-          ['Ejecuciones de Ingreso Segundo Cuatrimestre', '/fonacide/2022/EJECUCION-DE-INGRESO-SEGUNDO-CUATRIMESTRE-FONACIDE.pdf'],
-          ['Ejecución de Gastos Segundo Cuatrimestre', '/fonacide/2022/EJECUCION-DE-GASTOS-SEGUNDO-CUATRIMESTRE-FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 31/08/2022', '/fonacide/2022/LUQUE_SEGUNDO_CUATRIMESTRE_2022_B_01_08_FONACIDE.pdf'],
+          ['Ejecuciones de Ingreso Segundo Cuatrimestre', './fonacide/2022/EJECUCION-DE-INGRESO-SEGUNDO-CUATRIMESTRE-FONACIDE.pdf'],
+          ['Ejecución de Gastos Segundo Cuatrimestre', './fonacide/2022/EJECUCION-DE-GASTOS-SEGUNDO-CUATRIMESTRE-FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 31/08/2022', './fonacide/2022/LUQUE_SEGUNDO_CUATRIMESTRE_2022_B_01_08_FONACIDE.pdf'],
         ],
       },
       {
         name: 'Tercer Cuatrimestre',
         documents: [
-          ['Ejecución de Gastos Tercer Cuatrimestre', '/fonacide/2022/3C_EJECUCION-DE-GASTO-CUATRIMESTRAL-FONACIDE.pdf'],
-          ['Ejecuciones de Ingreso Tercer Cuatrimestre', '/fonacide/2022/3C_EJECUCION-DE-INGRESO-CUATRIMESTRAL-FONACIDE.pdf'],
-          ['ANEXO B 01-08 al 31/12/2022', '/fonacide/2022/LUQUE_TERCER_CUATRIMESTRE_B_01_08.pdf'],
+          ['Ejecución de Gastos Tercer Cuatrimestre', './fonacide/2022/3C_EJECUCION-DE-GASTO-CUATRIMESTRAL-FONACIDE.pdf'],
+          ['Ejecuciones de Ingreso Tercer Cuatrimestre', './fonacide/2022/3C_EJECUCION-DE-INGRESO-CUATRIMESTRAL-FONACIDE.pdf'],
+          ['ANEXO B 01-08 al 31/12/2022', './fonacide/2022/LUQUE_TERCER_CUATRIMESTRE_B_01_08.pdf'],
         ],
       },
     ],
@@ -125,25 +125,25 @@ const fonacideReports = [
       {
         name: 'Primer Cuatrimestre',
         documents: [
-          ['Ejecución de Gastos Primer Cuatrimestre', '/fonacide/2021/INGRESOS-FONACIDE-FIRMAR-1erCuatrimestre.pdf'],
-          ['Ejecuciones de Ingreso Primer Cuatrimestre', '/fonacide/2021/INGRESOS-FONACIDE-FIRMAR-1erCuatrimestre.pdf'],
-          ['Anexo B-01-08 al 30/04/2021', '/fonacide/2021/2-ANEXO-B-01-08-FONACIDE.pdf'],
+          ['Ejecución de Gastos Primer Cuatrimestre', './fonacide/2021/INGRESOS-FONACIDE-FIRMAR-1erCuatrimestre.pdf'],
+          ['Ejecuciones de Ingreso Primer Cuatrimestre', './fonacide/2021/INGRESOS-FONACIDE-FIRMAR-1erCuatrimestre.pdf'],
+          ['Anexo B-01-08 al 30/04/2021', './fonacide/2021/2-ANEXO-B-01-08-FONACIDE.pdf'],
         ],
       },
       {
         name: 'Segundo Cuatrimestre',
         documents: [
-          ['Ejecuciones de Gastos Segundo Cuatrimestre', '/fonacide/2021/EGRESOS-FONACIDE_2doCuatrimestre.pdf'],
-          ['Ejecuciones de Ingreso Segundo Cuatrimestre', '/fonacide/2021/INGRESOS-FONACIDE_2doCuatrimestre.pdf'],
-          ['ANEXO B 01-08 al 31/08/2021', '/fonacide/2021/ANEXO-B-01-08-SegundoCuatrimestre.pdf'],
+          ['Ejecuciones de Gastos Segundo Cuatrimestre', './fonacide/2021/EGRESOS-FONACIDE_2doCuatrimestre.pdf'],
+          ['Ejecuciones de Ingreso Segundo Cuatrimestre', './fonacide/2021/INGRESOS-FONACIDE_2doCuatrimestre.pdf'],
+          ['ANEXO B 01-08 al 31/08/2021', './fonacide/2021/ANEXO-B-01-08-SegundoCuatrimestre.pdf'],
         ],
       },
       {
         name: 'Tercer Cuatrimestre',
         documents: [
-          ['Ejecución de Gastos Tercer Cuatrimestre', '/fonacide/2021/GASTOS-FONACIDE_TercerCuatrimestre.pdf'],
-          ['Ejecuciones de Ingreso Tercer Cuatrimestre', '/fonacide/2021/INGRESOS-FONACIDE_TercerCuatrimestre.pdf'],
-          ['ANEXO B 01-08 al 31/12/2021', '/fonacide/2021/ANEXO-B0108-TercerCuatrimestre.pdf'],
+          ['Ejecución de Gastos Tercer Cuatrimestre', './fonacide/2021/GASTOS-FONACIDE_TercerCuatrimestre.pdf'],
+          ['Ejecuciones de Ingreso Tercer Cuatrimestre', './fonacide/2021/INGRESOS-FONACIDE_TercerCuatrimestre.pdf'],
+          ['ANEXO B 01-08 al 31/12/2021', './fonacide/2021/ANEXO-B0108-TercerCuatrimestre.pdf'],
         ],
       },
     ],
@@ -154,25 +154,25 @@ const fonacideReports = [
       {
         name: 'Primer Cuatrimestre',
         documents: [
-          ['Ejecución de Gastos Primer Cuatrimestre', '/fonacide/2020/Egresos-Fonacide_PrimerCuatrimestre.pdf'],
-          ['Ejecuciones de Ingreso Primer Cuatrimestre', '/fonacide/2020/Ingresos-Fonacide_PrimerCuatrimestre.pdf'],
-          ['Anexo B-01-08 al 30/04/2020', '/fonacide/2020/ANEXO-B-01-08-FONACIDE_PrimerCuatrimestre.pdf'],
+          ['Ejecución de Gastos Primer Cuatrimestre', './fonacide/2020/Egresos-Fonacide_PrimerCuatrimestre.pdf'],
+          ['Ejecuciones de Ingreso Primer Cuatrimestre', './fonacide/2020/Ingresos-Fonacide_PrimerCuatrimestre.pdf'],
+          ['Anexo B-01-08 al 30/04/2020', './fonacide/2020/ANEXO-B-01-08-FONACIDE_PrimerCuatrimestre.pdf'],
         ],
       },
       {
         name: 'Segundo Cuatrimestre',
         documents: [
-          ['Ejecuciones de Gastos Segundo Cuatrimestre', '/fonacide/2020/EJECUCION-DE-GASTOS-FONACIDE_SegundoCuatrimestre.pdf'],
-          ['Ejecuciones de Ingreso Segundo Cuatrimestre', '/fonacide/2020/EJECUCION-DE-INGRESOS-FONACIDE_SegundoCuatrimestre.pdf'],
-          ['ANEXO B 01-08 al 31/08/2020', '/fonacide/2020/ANEXO-B-01-08-FONACIDE_SegundoCuatrimestre.pdf'],
+          ['Ejecuciones de Gastos Segundo Cuatrimestre', './fonacide/2020/EJECUCION-DE-GASTOS-FONACIDE_SegundoCuatrimestre.pdf'],
+          ['Ejecuciones de Ingreso Segundo Cuatrimestre', './fonacide/2020/EJECUCION-DE-INGRESOS-FONACIDE_SegundoCuatrimestre.pdf'],
+          ['ANEXO B 01-08 al 31/08/2020', './fonacide/2020/ANEXO-B-01-08-FONACIDE_SegundoCuatrimestre.pdf'],
         ],
       },
       {
         name: 'Tercer Cuatrimestre',
         documents: [
-          ['Ejecución de Gastos Tercer Cuatrimestre', '/fonacide/2020/GASTOS-FONACIDE-1_TercerCuatrimestre.pdf'],
-          ['Ejecuciones de Ingreso Tercer Cuatrimestre', '/fonacide/2020/INGRESOS-FONACIDE-1_TercerCuatrimestre.pdf'],
-          ['ANEXO B 01-08 al 31/12/2020', '/fonacide/2020/formulario-anexo-b-01-08-FONACIDE-WEB_TercerCuatrimestre.pdf'],
+          ['Ejecución de Gastos Tercer Cuatrimestre', './fonacide/2020/GASTOS-FONACIDE-1_TercerCuatrimestre.pdf'],
+          ['Ejecuciones de Ingreso Tercer Cuatrimestre', './fonacide/2020/INGRESOS-FONACIDE-1_TercerCuatrimestre.pdf'],
+          ['ANEXO B 01-08 al 31/12/2020', './fonacide/2020/formulario-anexo-b-01-08-FONACIDE-WEB_TercerCuatrimestre.pdf'],
         ],
       },
     ],
@@ -1692,7 +1692,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                       <small>Enviado a la Contraloría General de la República y Ministerio de Economía</small>
                     </div>
                     <a
-                      href="/resoluciones/ejecucion-gastos-cuatrimestre.pdf"
+                      href="./resoluciones/ejecucion-gastos-cuatrimestre.pdf"
                       download="Informe_Ejecucion_FONACIDE_Luque.pdf"
                       className="btn-download-doc"
                     >
@@ -1722,7 +1722,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                 <div className="fonacide-hero-banner">
                   <div className="fonacide-hero-brand">
                     <div className="fonacide-hero-logo-box">
-                      <img src="/fonacide/FONACIDE.png" alt="Consejo del FONACIDE Luque" />
+                      <img src="./fonacide/FONACIDE.png" alt="Consejo del FONACIDE Luque" />
                     </div>
                     <div className="fonacide-hero-text">
                       <span className="fonacide-hero-eyebrow">CONSEJO DEL FONACIDE · RENDICIÓN DE CUENTAS</span>
