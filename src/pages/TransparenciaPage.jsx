@@ -179,11 +179,132 @@ const fonacideReports = [
   },
 ];
 
-export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFonacideView = false, onBackToHome }) {
+const nominaSalarialPeriods = [
+  {
+    period: 'PERIODO 2026',
+    subtitle: 'Planillas mensuales vigentes del ejercicio 2026 · Documentación PDF Oficial',
+    columns: [
+      {
+        name: 'Salarios de Funcionarios 2026',
+        year: '2026',
+        documents: [
+          ['Ley 5189/14 Enero 2026', './ley-5189/2026/PLANILLA-MES-DE-ENERO-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Febrero 2026', './ley-5189/2026/PLANILLA-MES-DE-FEBRERO-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Marzo 2026', './ley-5189/2026/PLANILLA-MES-DE-MARZO-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Abril 2026', './ley-5189/2026/PLANILLA-MES-DE-ABRIL-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Mayo 2026', './ley-5189/2026/PLANILLA-MES-DE-MAYO-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Junio 2026', './ley-5189/2026/PLANILLA-MES-DE-JUNIO-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Julio 2026', './ley-5189/2026/PLANILLA-MES-DE-JULIO-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Agosto 2026', './ley-5189/2026/PLANILLA-MES-DE-AGOSTO-2026-PRENSA-1.pdf'],
+          ['Ley 5189/14 Septiembre', './ley-5189/2026/PLANILLA-MES-DE-SEPTIEMBRE-2026-PRENSA.pdf'],
+          ['Ley 5189/14 Octubre', './ley-5189/2026/PLANILLA-MES-DE-OCTUBRE-2026-PRENSA.pdf'],
+        ],
+      },
+    ],
+  },
+  {
+    period: 'PERIODO 2024 - 2025',
+    subtitle: 'Resúmenes anuales y planillas mensuales · Documentación PDF Oficial',
+    columns: [
+      {
+        name: 'Salarios de Funcionarios 2025',
+        year: '2025',
+        documents: [
+          ['Ejercicio Fiscal 2025', './ley-5189/2025/RESUMEN-ANUAL-2025.pdf'],
+          ['Ley 5189/14 Diciembre 2025', './ley-5189/2025/PLANILLA-MES-DE-DICIEMBRE-2025-PRENSA-1.pdf'],
+          ['Ley 5189/14 Noviembre 2025', './ley-5189/2025/PLANILLA-MES-DE-NOVIEMBRE-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Octubre 2025', './ley-5189/2025/PLANILLA-MES-DE-OCTUBRE-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Setiembre 2025', './ley-5189/2025/PLANILLA-MES-DE-SEPTIEMBRE-2025-PRENSA-2.pdf'],
+          ['Ley 5189/14 Agosto 2025', './ley-5189/2025/PLANILLA-AGOSTO-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Julio 2025', './ley-5189/2025/PLANILLA-JULIO-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Junio 2025', './ley-5189/2025/PLANILLA-MES-DE-JUNIO-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Mayo 2025', './ley-5189/2025/PLANILLA-MES-DE-MAYO-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Abril 2025', './ley-5189/2025/PLANILLA_-2025_MES_DE_ABRIL.pdf'],
+          ['Ley 5189/14 Marzo 2025', './ley-5189/2025/PLANILLA-MES-DE-MARZO-2025-PRENSA.pdf'],
+          ['Ley 5189/14 Febrero 2025', './ley-5189/2025/PLANILLA-_2025_FEBRERO_PRENSA.pdf'],
+          ['Ley 5189/14 Enero 2025', './ley-5189/2025/PLANILLA-MES-DE-ENERO-2025.pdf'],
+        ],
+      },
+      {
+        name: 'Salarios de Funcionarios 2024',
+        year: '2024',
+        documents: [
+          ['Ejercicio Fiscal 2024', './ley-5189/2024/RESUMEN-ANUAL-2024.pdf'],
+          ['Ley 5189/14 Diciembre 2024', './ley-5189/2024/PLANILLA-2024-DICIEMBRE.pdf'],
+          ['Ley 5189/14 Noviembre 2024', './ley-5189/2024/PLANILLA-MES-DE-NOVIEMBRE-2024.pdf'],
+          ['Ley 5189/14 Octubre 2024', './ley-5189/2024/PLANILLA-MES-DE-OCTUBRE-2024-1.pdf'],
+          ['Ley 5189/14 Septiembre 2024', './ley-5189/2024/PLANILLA-MES-DE-SEPTIEMBRE-2024.pdf'],
+          ['Ley 5189/14 Agosto 2024', './ley-5189/2024/PLANILLA-MES-DE-AGOSTO-2024.pdf'],
+          ['Ley 5189/14 Julio 2024', './ley-5189/2024/PLANILLA-MES-DE-JULIO.pdf'],
+          ['Ley 5189/14 Junio 2024', './ley-5189/2024/PLANILLA-MES-DE-JUNIO-2024.pdf'],
+          ['Ley 5189/14 Mayo 2024', './ley-5189/2024/PLANILLA-MES-DE-MAYO.pdf'],
+          ['Ley 5189/14 Abril 2024', './ley-5189/2024/MES-DE-ABRIL-2024.pdf'],
+          ['Ley 5189/14 Marzo 2024', './ley-5189/2024/PLANILLA_MARZO_2024.pdf'],
+          ['Ley 5189/14 Febrero 2024', './ley-5189/2024/PLANILLA-MES-DE-FEBRERO-2024-PRENSA.pdf'],
+          ['Ley 5189/14 Enero 2024', './ley-5189/2024/PLANILLA-MES-DE-ENERO-2024-PRENSA.pdf'],
+        ],
+      },
+    ],
+  },
+  {
+    period: 'PERIODO 2022 - 2023',
+    subtitle: 'Resúmenes anuales y planillas mensuales · Documentación PDF Oficial',
+    columns: [
+      {
+        name: 'Salarios de Funcionarios 2023',
+        year: '2023',
+        documents: [
+          ['Ejercicio Fiscal 2023', './ley-5189/2023/RESUMEN-ANUAL-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Diciembre 2023', './ley-5189/2023/PLANILLA-MES-DE-DICIEMBRE-2023-PRENSA-1.pdf'],
+          ['Ley 5189/14 Noviembre 2023', './ley-5189/2023/PLANILLA-MES-DE-NOVIEMBRE-2023-PRENSA-1.pdf'],
+          ['Ley 5189/14 Octubre 2023', './ley-5189/2023/PLANILLA-MES-DE-OCTUBRE-2023-PRENSA-1.pdf'],
+          ['Ley 5189/14 Setiembre 2023', './ley-5189/2023/PLANILLA-MES-DE-SEPTIEMBRE-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Agosto 2023', './ley-5189/2023/PLANILLA-MES-DE-AGOSTO-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Julio 2023', './ley-5189/2023/PLANILLA-MES-DE-JULIO-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Junio 2023', './ley-5189/2023/PLANILLA-MES-DE-JUNIO-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Mayo 2023', './ley-5189/2023/PLANILLA-MES-DE-MAYO-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Abril 2023', './ley-5189/2023/PLANILLA-MES-DE-ABRIL-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Marzo 2023', './ley-5189/2023/PLANILLA-MES-DE-MARZO-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Febrero 2023', './ley-5189/2023/PLANILLA-MES-DE-FEBRERO-2023-PRENSA.pdf'],
+          ['Ley 5189/14 Enero 2023', './ley-5189/2023/PLANILLA-MES-DE-ENERO-2023-PRENSA.pdf'],
+        ],
+      },
+      {
+        name: 'Salarios de Funcionarios 2022',
+        year: '2022',
+        documents: [
+          ['Ejercicio Fiscal 2022', './ley-5189/2022/RESUMEN-ANUAL-EJERCICIO-FISCAL-2022.pdf'],
+          ['Ley 5189/14 Diciembre 2022', './ley-5189/2022/PLANILLA-MES-DE-Diciembre-2022-PRENSA.pdf'],
+          ['Ley 5189/14 Noviembre 2022', './ley-5189/2022/PLANILLA-MES-DE-NOVIEMBRE-2022-PRENSA.pdf'],
+          ['Ley 5189/14 Octubre 2022', './ley-5189/2022/PLANILLA-MES-DE-OCTUBRE-2022-PRENSA.pdf'],
+          ['Ley 5189/14 Setiembre 2022', './ley-5189/2022/PLANILLA-MES-DE-SEPTIEMBRE-2022-PRENSA.pdf'],
+          ['Ley 5189/14 Agosto 2022', './ley-5189/2022/PLANILLA-MES-DE-AGOSTO-2022-PRENSA.pdf'],
+          ['Ley 5189/14 Julio 2022', './ley-5189/2022/PLANILLA-MES-DE-JULIO-2022-Prensa.pdf'],
+          ['Ley 5189/14 Junio 2022', './ley-5189/2022/PLANILLA-MES-DE-JUNIO-2022.pdf'],
+          ['Ley 5189/14 Mayo 2022', './ley-5189/2022/PLANILLA-MES-DE-MAYO-2022-completo-.pdf'],
+          ['Ley 5189/14 Abril 2022', './ley-5189/2022/PLANILLA-MES-DE-ABRIL-2022-completo-.pdf'],
+          ['Ley 5189/14 Marzo 2022', './ley-5189/2022/PLANILLA-MES-DE-MARZO-2022-completo-.pdf'],
+          ['Ley 5189/14 Febrero 2022', './ley-5189/2022/PLANILLA-MES-DE-Febrero-2022-completo-1-2.pdf'],
+          ['Ley 5189/14 Enero 2022', './ley-5189/2022/PLANILLA-MES-DE-ENERO-2022-completo-1.pdf'],
+        ],
+      },
+    ],
+  },
+];
+
+export default function TransparenciaPage({
+  defaultTab = 'ordenanzas',
+  defaultFonacideView = false,
+  defaultNominaView = false,
+  onBackToHome,
+}) {
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [showFonacidePortal, setShowFonacidePortal] = useState(defaultFonacideView);
   const [fonacideYear, setFonacideYear] = useState('2024');
   const [selectedFonacideDoc, setSelectedFonacideDoc] = useState(null);
+  const [showNominaPortal, setShowNominaPortal] = useState(defaultNominaView);
+  const [nominaPeriodFilter, setNominaPeriodFilter] = useState('Todos');
+  const [selectedNominaDoc, setSelectedNominaDoc] = useState(null);
 
   useEffect(() => {
     setActiveTab(defaultTab);
@@ -193,9 +314,14 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
     setShowFonacidePortal(defaultFonacideView);
   }, [defaultFonacideView]);
 
+  useEffect(() => {
+    setShowNominaPortal(defaultNominaView);
+  }, [defaultNominaView]);
+
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setShowFonacidePortal(false);
+    setShowNominaPortal(false);
     const map = {
       denuncias: '#denuncias-consultas',
       ordenanzas: '#ordenanzas-municipales',
@@ -216,6 +342,12 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
     setActiveTab('fonacide');
     setShowFonacidePortal(true);
     window.location.hash = '#fonacide/plan-obras-priorizadas';
+  };
+
+  const openNominaPortal = () => {
+    setActiveTab('ley5189');
+    setShowNominaPortal(true);
+    window.location.hash = '#ley-5189/nomina-salarial-vigente';
   };
   const [docSearch, setDocSearch] = useState('');
   const [ordCategory, setOrdCategory] = useState('Todas');
@@ -2049,7 +2181,7 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
             )}
 
             {/* 7. LEY 5189/14 (SALARIOS Y REMUNERACIONES) */}
-            {activeTab === 'ley5189' && (
+            {activeTab === 'ley5189' && !showNominaPortal && (
               <div className="trans-panel">
                 <div className="section-header-compact">
                   <span className="eyebrow-accent">TRANSPARENCIA RETRIBUTIVA</span>
@@ -2066,14 +2198,13 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                 </div>
 
                 <div className="salary-month-buttons">
-                  <a
-                    href="https://www.luque.gov.py/ley-5189-14/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
                     className="btn btn-outline-navy"
+                    onClick={openNominaPortal}
                   >
-                    <ExternalLink size={15} /> Nómina Salarial Vigente
-                  </a>
+                    <Eye size={15} /> Nómina Salarial Vigente
+                  </button>
                   <a
                     href="/resoluciones/altas-y-bajas-2026-ley-7089.pdf"
                     download="Estructura_Personal_Directivo_2026.pdf"
@@ -2090,6 +2221,203 @@ export default function TransparenciaPage({ defaultTab = 'ordenanzas', defaultFo
                     <ExternalLink size={15} /> Portal Unificado de Datos Abiertos
                   </a>
                 </div>
+              </div>
+            )}
+
+            {activeTab === 'ley5189' && showNominaPortal && (
+              <div className="trans-panel fonacide-portal-panel">
+                <div className="fonacide-hero-banner">
+                  <div className="fonacide-hero-brand">
+                    <div className="fonacide-hero-logo-box">
+                      <img src="./Logo_nuevo_muni_.png" alt="Municipalidad de Luque - Ley 5189/2014" />
+                    </div>
+                    <div className="fonacide-hero-text">
+                      <span className="fonacide-hero-eyebrow">CUMPLIMIENTO DE LA LEY 5189/2014 · TRANSPARENCIA RETRIBUTIVA</span>
+                      <h2>Nómina Salarial Vigente</h2>
+                      <p>
+                        Planillas mensuales y resúmenes anuales de salarios de funcionarios disponibles directamente
+                        dentro de nuestro portal municipal (Períodos 2022–2026).
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline-navy fonacide-back-btn"
+                    onClick={() => {
+                      setShowNominaPortal(false);
+                      setSelectedNominaDoc(null);
+                      window.location.hash = '#ley-5189';
+                    }}
+                  >
+                    <ArrowLeft size={15} />
+                    <span>Volver a Ley 5189/14</span>
+                  </button>
+                </div>
+
+                <div className="fonacide-year-tabs" role="tablist" aria-label="Seleccionar período de Nómina Salarial">
+                  <button
+                    type="button"
+                    className={nominaPeriodFilter === 'Todos' ? 'active' : ''}
+                    onClick={() => setNominaPeriodFilter('Todos')}
+                    role="tab"
+                    aria-selected={nominaPeriodFilter === 'Todos'}
+                  >
+                    Todos los Períodos
+                  </button>
+                  {nominaSalarialPeriods.map(({ period }) => (
+                    <button
+                      type="button"
+                      key={period}
+                      className={nominaPeriodFilter === period ? 'active' : ''}
+                      onClick={() => setNominaPeriodFilter(period)}
+                      role="tab"
+                      aria-selected={nominaPeriodFilter === period}
+                    >
+                      {period}
+                    </button>
+                  ))}
+                </div>
+
+                {nominaSalarialPeriods
+                  .filter(({ period }) => nominaPeriodFilter === 'Todos' || period === nominaPeriodFilter)
+                  .map(({ period, subtitle, columns }) => (
+                    <div className="fonacide-year-section" key={period}>
+                      <div className="fonacide-year-heading">
+                        <h3>{period}</h3>
+                        <span>{subtitle}</span>
+                      </div>
+                      <div className="nomina-period-grid">
+                        {columns.map((col) => (
+                          <article className="fonacide-period-card" key={col.name}>
+                            <div className="fonacide-period-card-head">
+                              <Calendar size={18} />
+                              <h4>{col.name}</h4>
+                            </div>
+                            <ul>
+                              {col.documents.map(([title, url], idx) => (
+                                <li key={`${period}-${col.year}-${idx}`}>
+                                  <button
+                                    type="button"
+                                    className="fonacide-doc-btn"
+                                    onClick={() =>
+                                      setSelectedNominaDoc({
+                                        period,
+                                        year: col.year,
+                                        columnName: col.name,
+                                        title,
+                                        url,
+                                      })
+                                    }
+                                  >
+                                    <span className="fonacide-doc-btn-main">
+                                      <FileText size={16} />
+                                      <span>{title}</span>
+                                    </span>
+                                    <span className="gestion-pdf-tag">PDF</span>
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+
+                <div className="fonacide-portal-note">
+                  <Info size={18} />
+                  <p>
+                    Todas las planillas de Nómina Salarial Vigente de la Ley 5189/2014 están alojadas localmente dentro
+                    de este portal para consulta directa en línea y descarga sin redireccionar a enlaces externos.
+                  </p>
+                </div>
+
+                {/* MODAL LOCAL DE VISUALIZACIÓN PDF NÓMINA SALARIAL */}
+                {selectedNominaDoc && (
+                  <div
+                    className="resolucion-modal-backdrop"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="nomina-pdf-modal-title"
+                    onClick={(e) => {
+                      if (e.target === e.currentTarget) setSelectedNominaDoc(null);
+                    }}
+                  >
+                    <div className="resolucion-modal-container gestion-detail-modal">
+                      <div className="resolucion-modal-header">
+                        <div>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <span style={{ background: '#f5a623', color: '#0b2265', fontWeight: '800', fontSize: '0.74rem', padding: '3px 9px', borderRadius: '4px', textTransform: 'uppercase' }}>
+                              {selectedNominaDoc.period}
+                            </span>
+                            <span style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontSize: '0.74rem', padding: '3px 9px', borderRadius: '4px', fontWeight: '600' }}>
+                              {selectedNominaDoc.columnName}
+                            </span>
+                          </div>
+                          <h3 id="nomina-pdf-modal-title">{selectedNominaDoc.title}</h3>
+                        </div>
+                        <button
+                          type="button"
+                          className="resolucion-modal-close"
+                          onClick={() => setSelectedNominaDoc(null)}
+                          aria-label="Cerrar visor PDF"
+                        >
+                          <X size={20} />
+                        </button>
+                      </div>
+
+                      <div className="resolucion-modal-body">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
+                          <span style={{ fontSize: '0.86rem', color: '#475569', fontWeight: 600 }}>
+                            Nómina Salarial Vigente · Ley 5189/2014 — Municipalidad de Luque
+                          </span>
+                          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            <a
+                              href={selectedNominaDoc.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-source-doc"
+                            >
+                              <Eye size={14} />
+                              <span>Abrir PDF en pestaña</span>
+                            </a>
+                            <a
+                              href={selectedNominaDoc.url}
+                              download
+                              className="btn-download-doc"
+                            >
+                              <Download size={14} />
+                              <span>Descargar PDF</span>
+                            </a>
+                          </div>
+                        </div>
+
+                        <div className="gestion-pdf-viewer-frame">
+                          <iframe
+                            src={selectedNominaDoc.url}
+                            title={`${selectedNominaDoc.title} (${selectedNominaDoc.year})`}
+                            style={{ width: '100%', height: '500px', border: 0, display: 'block' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="modal-footer" style={{ padding: '1rem 1.5rem', background: '#f8fafc', borderTop: '1px solid #e2e8f0', marginTop: 0 }}>
+                        <button
+                          type="button"
+                          className="btn btn-outline-dark"
+                          onClick={() => setSelectedNominaDoc(null)}
+                        >
+                          <ArrowLeft size={15} />
+                          <span>Volver a Nómina Salarial</span>
+                        </button>
+                        <a href={selectedNominaDoc.url} download className="btn btn-navy">
+                          <Download size={15} />
+                          <span>Descargar PDF Oficial</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

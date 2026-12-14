@@ -96,6 +96,7 @@ export default function App() {
         '#matriz-patip',
         '#plan-anual-patip',
         '#ley-5189',
+        '#ley-5189/nomina-salarial-vigente',
         '#salarios-de-funcionarios',
         '#estructura-remuneraciones',
         '#ley-5282',
@@ -264,6 +265,8 @@ export default function App() {
       case '#salarios-de-funcionarios':
       case '#estructura-remuneraciones':
         return <TransparenciaPage key={currentHash} defaultTab="ley5189" onBackToHome={navigateToHome} />;
+      case '#ley-5189/nomina-salarial-vigente':
+        return <TransparenciaPage key={currentHash} defaultTab="ley5189" defaultNominaView={true} onBackToHome={navigateToHome} />;
       case '#ley-5282':
       case '#informacion-publica':
         return <TransparenciaPage key={currentHash} defaultTab="ley5282" onBackToHome={navigateToHome} />;
