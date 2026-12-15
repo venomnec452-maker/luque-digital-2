@@ -292,6 +292,40 @@ const nominaSalarialPeriods = [
   },
 ];
 
+const patipDocuments = [
+  { title: 'Nota a la Contraloría General de la República', url: './patip/1-NOTA-CGR.pdf' },
+  { title: 'Nota a la Contraloría General de la República 2026', url: './patip/NOTA-UTA-02-REMISION-A-CONTRALORIA-P-CATRIMESTRES.pdf' },
+  { title: 'Seguimiento PATIP Componente 1 Departamento de Transparencia', url: './patip/2-SEGUIMIENTO_PATIP-COMPONENTE-1-DEPARTAMENTO-DE-TRANSPARENCIA.pdf' },
+  { title: 'Seguimiento PATIP Componente 2 Departamento de Transparencia', url: './patip/3-SEGUIMIENTO_PATIP-COMPONENTE-2-DEPARTAMENTO-DE-TRANSPARENCIA.pdf' },
+  { title: 'Seguimiento PATIP Componente 3: Gestión de riesgos que puedan comprometer la Integridad Pública', url: './patip/4-SEGUIMIENTO-PATIP-COMPONENTE-3-DEL-PATIP-Gestion-de-riesgos-que-puedan-comprometer-la-Integridad-Publica.pdf' },
+  { title: 'Seguimiento PATIP Componente 4: Integridad y Ética Pública', url: './patip/5-SEGUIMIENTO-PATIP-COMPONENTE-4-DEL-PATIP-INTEGRIDAD-Y-ETICA-PUBLICA.pdf' },
+  { title: 'Seguimiento PATIP Componente 5: Iniciativas Adicionales en Integridad', url: './patip/SEGUIMIENTO-PATIP-COMPONENTE-5-DEL-PATIP-Iniciativas-Adicionales-en-Integridad.pdf' },
+  { title: 'Seguimiento PATIP Componente 1 Departamento de Transparencia 2026', url: './patip/COMPONENTE-1.pdf' },
+  { title: 'Seguimiento PATIP Componente 2 Departamento de Transparencia 2026', url: './patip/COMPONENTE-2.pdf' },
+  { title: 'Remisión del Primer Informe Cuatrimestral de Seguimiento', url: './patip/Remision-del-Primer-Informe-cuatrimestral-de-Seguimiento.pdf' },
+  { title: 'Campaña de Concienciación Setiembre 2025', url: './patip/CAMPANA-DE-CONCIENCIACION-09-09-25.pdf' },
+  { title: 'Campaña de Concienciación Diciembre 2025', url: './patip/campana-de-concienciacion-10-12-25.pdf' },
+  { title: 'Campaña de Concienciación Marzo 2026', url: './patip/CAMPANA-DE-CONCIENCIACION-21-03-26.pdf' },
+  { title: 'Campaña Luque Transparente Marzo 2026', url: './patip/CAMPANA-LUQUE-TRANSPARENTE-28-03-26.pdf' },
+  { title: 'Capacitación Ética Pública', url: './patip/CAPACITACION-EN-ETICA-PUBLICA.pdf' },
+  { title: 'Canal Digital de Participación Ciudadana', url: './patip/CANAL-DIGITAL-DE-PARTICIPACION-CIUDADANA.pdf' },
+  { title: 'Capacitación Ciudadana Enero 2026', url: './patip/CAPACITACION-CIUDADANA-24-01-26.pdf' },
+  { title: 'Capacitación Ciudadana Marzo 2026', url: './patip/CAPACITACION-CIUDADANA-07-03-26.pdf' },
+  { title: 'Componente 1: Atención de solicitudes de acceso a información', url: './patip/COMPONENTE-1-DEL-PATIP-Atencion-de-solicitudes-de-acceso-a-informacion.pdf' },
+  { title: 'Componente 1: Actualización del portal de transparencia', url: './patip/COMPONENTE-1-DEL-PATIP-Actualizacion-del-portal-de-transparencia.pdf' },
+  { title: 'Componente 1: Capacitación del Personal Municipal', url: './patip/COMPONENTE-1-DEL-PATIP-Capacitacion-del-personal-municipal.pdf' },
+  { title: 'Componente 1: Reporte del portal 20-12-2025', url: './patip/COMPONENTE-1-DEL-PATIP-REPORTE-DEL-PORTAL-20-12-2025.pdf' },
+  { title: 'Componentes 1 y 2: Promoción Derecho Ciudadano 08-08-25', url: './patip/COMPONENTE-1-Y-2-DEL-PATIP-PROMOCION-DEL-DERECHO-CUIDADANO-08-08-25.pdf' },
+  { title: 'Componentes 1 y 2: Promoción Derecho Ciudadano 17-12-25', url: './patip/COMPONENTE-1-Y-2-DEL-PATIP-PROMOCION-DERECHO-CIUDADANO-17-12-25.pdf' },
+  { title: 'Componentes 1 y 2: Promoción Derecho Ciudadano 13-10-25', url: './patip/COMPONENTE-1-Y-2DEL-PATIP-promocion-del-derecho-ciudadano-13-10-25.pdf' },
+  { title: 'Componente 2: Canal de Participación Ciudadana', url: './patip/COMPONENTE-2-DEL-PATIP-CANAL-DE-PARTICIPACION-CIUDADADNA-DE-LA-MUNICIPALIDA-DE-LUQUE.pdf' },
+  { title: 'Material para Capacitación de Funcionario: Derecho a la Información', url: './patip/MATERIAL-PARA-CAPACITACION-DE-FUNCIONARIO-DERECHO-A-LA-INFORMACION.pdf' },
+  { title: 'Material Compromiso Ciudadano', url: './patip/MATERIAL-TRIPTICO-ENTREGADO.pdf' },
+  { title: 'Memos a la Dirección de Administración y Finanzas: Convenios y Marcos', url: './patip/Memos-a-finanzas-convenios-marcos.pdf' },
+  { title: 'Respuesta de la Dirección de Administración y Finanzas: Convenios y Marcos', url: './patip/Resp.-de-finanzas-convenio-marco.pdf' },
+  { title: 'Reporte del Portal Unificado de Información Pública', url: './patip/REPORTE-DEL-PORTAL-UNIFICADO-DE-INFORMACION-PUBLICA.pdf' },
+];
+
 export default function TransparenciaPage({
   defaultTab = 'ordenanzas',
   defaultFonacideView = false,
@@ -2157,14 +2191,7 @@ export default function TransparenciaPage({
                     <ShieldCheck size={28} className="patip-icon" />
                     <h3>Matriz de Cumplimiento PATIP</h3>
                     <p>Evaluación semestral de los 10 estándares de integridad pública, canales de denuncia y código de ética.</p>
-                    <a
-                      href="https://informacionpublica.paraguay.gov.py/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-link"
-                    >
-                      <span>Ver Matriz en Portal Nacional</span> →
-                    </a>
+                    <span className="patip-local-badge">{patipDocuments.length} documentos PDF disponibles localmente</span>
                   </div>
                   <div className="patip-detail-card">
                     <FolderOpen size={28} className="patip-icon" />
@@ -2178,6 +2205,31 @@ export default function TransparenciaPage({
                     >
                       <span>Ver Informes en Portal Comunal</span> →
                     </a>
+                  </div>
+                </div>
+
+                <div className="patip-documents-section">
+                  <div className="patip-documents-heading">
+                    <div>
+                      <span className="eyebrow-accent">DOCUMENTACIÓN OFICIAL</span>
+                      <h3>Documentos de Matriz de Cumplimiento PATIP</h3>
+                    </div>
+                    <span>{patipDocuments.length} archivos locales</span>
+                  </div>
+                  <div className="patip-documents-grid">
+                    {patipDocuments.map((document) => (
+                      <a
+                        key={document.url}
+                        href={document.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="patip-document-link"
+                      >
+                        <FileText size={18} />
+                        <span>{document.title}</span>
+                        <span className="gestion-pdf-tag">PDF</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>
