@@ -321,7 +321,15 @@ export default function TransparenciaPage({
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setShowFonacidePortal(false);
-    setShowNominaPortal(false);
+    // La Ley 5189/14 abre directamente la nómina salarial, manteniendo
+    // visibles las botoneras principales de Transparencia.
+    const opensNominaPortal = tab === 'ley5189';
+    setShowNominaPortal(opensNominaPortal);
+    if (opensNominaPortal) {
+      setSelectedNominaDoc(null);
+      window.location.hash = '#ley-5189/nomina-salarial-vigente';
+      return;
+    }
     const map = {
       denuncias: '#denuncias-consultas',
       ordenanzas: '#ordenanzas-municipales',
