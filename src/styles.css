@@ -5108,6 +5108,10 @@ button {
   box-shadow: var(--shadow-card);
 }
 
+.ley5189-intro-panel {
+  margin-bottom: 1.5rem;
+}
+
 /* Formulario de Denuncias */
 .complaint-form-box {
   display: flex;

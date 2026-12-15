@@ -2184,8 +2184,8 @@ export default function TransparenciaPage({
             )}
 
             {/* 7. LEY 5189/14 (SALARIOS Y REMUNERACIONES) */}
-            {activeTab === 'ley5189' && !showNominaPortal && (
-              <div className="trans-panel">
+            {activeTab === 'ley5189' && (
+              <div className="trans-panel ley5189-intro-panel">
                 <div className="section-header-compact">
                   <span className="eyebrow-accent">TRANSPARENCIA RETRIBUTIVA</span>
                   <h2>Cumplimiento de la Ley 5189/2014</h2>

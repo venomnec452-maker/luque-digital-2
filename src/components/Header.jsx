@@ -371,8 +371,8 @@ export default function Header({ onOpenSearch }) {
                     <ul className={`sub-dropdown ${activeSubDropdown === 'ley5189' ? 'sub-dropdown-open' : ''}`}>
                       <li>
                         <a
-                          href="#ley-5189"
-                          onClick={() => handleNavClick('#ley-5189')}
+                          href="#ley-5189/nomina-salarial-vigente"
+                          onClick={() => handleNavClick('#ley-5189/nomina-salarial-vigente')}
                         >
                           Salarios de Funcionarios Ley 5189/14
                         </a>
