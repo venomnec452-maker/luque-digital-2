@@ -2441,7 +2441,7 @@ export default function TransparenciaPage({
                     <li>El trámite es completamente gratuito en formato digital (PDF / Datos Abiertos).</li>
                   </ol>
                   <a
-                    href="https://informacionpublica.paraguay.gov.py/"
+                    href="https://informacionpublica.paraguay.gov.py/#!/solicitud/list"
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-navy"
