@@ -344,11 +344,6 @@ export default function TransparenciaPage({
     window.location.hash = '#fonacide/plan-obras-priorizadas';
   };
 
-  const openNominaPortal = () => {
-    setActiveTab('ley5189');
-    setShowNominaPortal(true);
-    window.location.hash = '#ley-5189/nomina-salarial-vigente';
-  };
   const [docSearch, setDocSearch] = useState('');
   const [ordCategory, setOrdCategory] = useState('Todas');
   const [resSearch, setResSearch] = useState('');
@@ -2198,13 +2193,12 @@ export default function TransparenciaPage({
                 </div>
 
                 <div className="salary-month-buttons">
-                  <button
-                    type="button"
+                  <a
+                    href="#ley-5189/nomina-salarial-vigente"
                     className="btn btn-outline-navy"
-                    onClick={openNominaPortal}
                   >
                     <Eye size={15} /> Nómina Salarial Vigente
-                  </button>
+                  </a>
                   <a
                     href="/resoluciones/altas-y-bajas-2026-ley-7089.pdf"
                     download="Estructura_Personal_Directivo_2026.pdf"
