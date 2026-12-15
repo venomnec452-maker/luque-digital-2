@@ -2242,18 +2242,6 @@ export default function TransparenciaPage({
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn-outline-navy fonacide-back-btn"
-                    onClick={() => {
-                      setShowNominaPortal(false);
-                      setSelectedNominaDoc(null);
-                      window.location.hash = '#ley-5189';
-                    }}
-                  >
-                    <ArrowLeft size={15} />
-                    <span>Volver a Ley 5189/14</span>
-                  </button>
                 </div>
 
                 <div className="fonacide-year-tabs" role="tablist" aria-label="Seleccionar período de Nómina Salarial">
