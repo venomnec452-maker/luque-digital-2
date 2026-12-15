@@ -261,6 +261,8 @@ export default function App() {
       case '#matriz-patip':
       case '#plan-anual-patip':
         return <TransparenciaPage key={currentHash} defaultTab="patip" onBackToHome={navigateToHome} />;
+      case '#patip/control-interno-mecip':
+        return <TransparenciaPage key={currentHash} defaultTab="patip" defaultMecipView={true} onBackToHome={navigateToHome} />;
       case '#ley-5189':
       case '#salarios-de-funcionarios':
       case '#estructura-remuneraciones':

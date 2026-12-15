@@ -5953,6 +5953,24 @@ button {
   color: #dc2626;
 }
 
+.mecip-sections {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.mecip-section {
+  padding: 1.4rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-light);
+}
+
+.mecip-section h3 {
+  color: var(--primary-blue);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 720px) {
   .patip-documents-heading,
   .patip-documents-grid {

@@ -326,10 +326,26 @@ const patipDocuments = [
   { title: 'Reporte del Portal Unificado de Información Pública', url: './patip/REPORTE-DEL-PORTAL-UNIFICADO-DE-INFORMACION-PUBLICA.pdf' },
 ];
 
+const mecipSections = [
+  { title: 'Ambiente de Control', files: ['ACTA-DE-COMPROMISO-1.pdf', 'RES.-IM-N%C2%B02343-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-CONTROL-INTERNO-1.pdf', 'RES.-IM-N%C2%B02379-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-ETICA-2.pdf', 'RES.-IM-N%C2%B02552-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-PTH.pdf', 'RES.-IM-N%C2%B02580-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-DEL-BUEN-GOBIERNO.pdf', 'RES.-IM.-N%C2%B0537-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-DE-MISION-Y-VISION.pdf', 'RESOLUCION-IM-N%C2%B03601-25-APROBACION-DE-PCI-V5.0-CON-ANEXO-1.pdf', 'RES.-IM-N%C2%B02379-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-ETICA-1.pdf', 'RES.-IM-N%C2%B03356-2025-APROBACION-DE-CODIGO-DE-ETICA-V5.0-CON-ANEXO.pdf', 'RES.-IM-N%C2%B03357-2025-ACUERDOS-Y-COMPROMISOS-ETICOS-VERSION-2.0-CON-ANEXO-1.pdf', 'RES.-IM-N%C2%B02580-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-DEL-BUEN-GOBIERNO-1.pdf', 'RES.-IM-N%C2%B03355-2025-APROBACION-DE-PBG-V4.0-CON-ANEXO.pdf', 'RES.-IM-N%C2%B02552-2024-POR-LA-CUAL-SE-ACTUALIZA-LA-CONFORMACION-DEL-COMITE-PTH-2.pdf', 'RES.-IM-N%C2%B03354-2025-APROBACION-DE-PTH-V3.0-CON-ANEXO.pdf'] },
+  { title: 'Control de la Planificación', files: ['PLAN-ESTRATEGICO-INSTITUCIONAL-DE-LA-MUNICIPALIDAD-DE-LUQUE-1.pdf', 'RESOLUCION-IM-N%C2%B0-415-2022-SOBRE-ACTUALIZACION-DEL-PEI-1.pdf', 'RES.-IM.-N%C2%B0425-2022-POR-LA-CUAL-SE-APRUEBA-EL-POI-CON-ANEXO.pdf', 'RES-IM-6338-3-21-POR-LA-CUAL-SE-ESTABLECE-LA-MISION-Y-VISION-INSTITUCIONAL.pdf', 'RES.-IM-N%C2%B02555-2025-APROBACION-DE-LA-CADENA-DE-VALOR-2.0.pdf', 'RES.-IM-N%C2%B02556-2025-APROBACION-DE-MAPA-DE-PROCESOS-V4.0-CON-ANEXO.pdf', 'RES.-IM-N%C2%B03473-2025-APROBACION-FORMATO-56-ORGANIGRAMA-ORIENTADO-A-LA-NRM-CON-ANEXO.pdf', 'RESOLUCION-I.M-N%C2%B0-3366-2024.pdf', 'RES.-IM-N%C2%B03366-2024-POR-LA-CUAL-SE-APRUEBA-EL-MANUAL-DE-FUNCIONES-CON-PERFILES-DE-CARGO-VERSION-5.0-Y-EL-ORGANIGRAMA-ORGANIZACIONAL-VERSION-3.0.pdf', 'RES.-IM-N%C2%B02845-2024-POR-LA-CUAL-SE-APRUEBA-LA-POLITICA-DE-ADMINISTRACION-DE-RIESGOS-VERSION-2.0.pdf'] },
+  { title: 'Control de la Implementación', files: ['RES.-IM-N%C2%B0191-2022-Manual-de-Politicas-Operacionales-de-la-Municipalidad-de-Luque.pdf', 'RES.-IM-N%C2%B03354-2025-APROBACION-DE-PTH-V3.0-CON-ANEXO.pdf', 'RES.-IM-N%C2%B03496-2024-POR-LA-CUAL-SE-APRUEBA-EL-PROCEDIMIENTO-CONTROL-DE-INFORMACION-DOCUMENTADA-VERSION-1.0.pdf', 'RES.-IM-N%C2%B0580-2025-POR-LA-CUAL-SE-APRUEBA-LA-POLITICA-DE-COMUNICACION-VERSION-3.0.pdf', 'RES.-IM.-N%C2%B04353-2024-QUE-APRUEBA-EL-TABLERO-DE-INDICADORES-VERSION-1.0.pdf'] },
+  { title: 'Control de la Evaluación', files: ['MATRIZ-DE-EVALUACION-CON-INFORME-DE-SCI-MECIP-ML-2025.pdf', 'NRM-2024_Municipalidad-de-Luque.pdf', 'NRM-2025_Municipalidad-de-Luque.pdf'] },
+  { title: 'Control para la Mejora', files: ['RES.-IM.-N%C2%B04847-2025-ANALISIS-CRITICO-DEL-SCI-CORRESPONDIENTE-AL-PERIODO-2025.pdf', 'NRM-2025_Municipalidad-de-Luque.pdf'] },
+];
+
+const formatMecipTitle = (file) => decodeURIComponent(file)
+  .replace(/\.pdf$/i, '')
+  .replaceAll('-', ' ')
+  .replaceAll('_', ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
 export default function TransparenciaPage({
   defaultTab = 'ordenanzas',
   defaultFonacideView = false,
   defaultNominaView = false,
+  defaultMecipView = false,
   onBackToHome,
 }) {
   const [activeTab, setActiveTab] = useState(defaultTab);
@@ -339,6 +355,7 @@ export default function TransparenciaPage({
   const [showNominaPortal, setShowNominaPortal] = useState(defaultNominaView);
   const [nominaPeriodFilter, setNominaPeriodFilter] = useState('Todos');
   const [selectedNominaDoc, setSelectedNominaDoc] = useState(null);
+  const [showMecipPortal, setShowMecipPortal] = useState(defaultMecipView);
 
   useEffect(() => {
     setActiveTab(defaultTab);
@@ -352,9 +369,14 @@ export default function TransparenciaPage({
     setShowNominaPortal(defaultNominaView);
   }, [defaultNominaView]);
 
+  useEffect(() => {
+    setShowMecipPortal(defaultMecipView);
+  }, [defaultMecipView]);
+
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setShowFonacidePortal(false);
+    setShowMecipPortal(false);
     // La Ley 5189/14 abre directamente la nómina salarial, manteniendo
     // visibles las botoneras principales de Transparencia.
     const opensNominaPortal = tab === 'ley5189';
@@ -2178,7 +2200,7 @@ export default function TransparenciaPage({
             )}
 
             {/* 6. PATIP (PLAN ANUAL DE TRANSPARENCIA) */}
-            {activeTab === 'patip' && (
+            {activeTab === 'patip' && !showMecipPortal && (
               <div className="trans-panel">
                 <div className="section-header-compact">
                   <span className="eyebrow-accent">INTEGRIDAD Y CONTROL INTERNO</span>
@@ -2198,9 +2220,7 @@ export default function TransparenciaPage({
                     <h3>Control Interno Institucional MECIP</h3>
                     <p>Manuales de procedimientos, mapas de riesgos operativos y protocolos de auditoría interna continua.</p>
                     <a
-                      href="https://www.luque.gov.py/transparencia/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="#patip/control-interno-mecip"
                       className="btn-link"
                     >
                       <span>Ver Informes en Portal Comunal</span> →
@@ -2231,6 +2251,32 @@ export default function TransparenciaPage({
                       </a>
                     ))}
                   </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'patip' && showMecipPortal && (
+              <div className="trans-panel mecip-portal-panel">
+                <div className="section-header-compact">
+                  <span className="eyebrow-accent">CONTROL INTERNO INSTITUCIONAL</span>
+                  <h2>Documentación MECIP</h2>
+                  <p>Políticas, resoluciones, planes y documentos oficiales del Sistema de Control Interno de la Municipalidad de Luque.</p>
+                </div>
+                <div className="mecip-sections">
+                  {mecipSections.map((section) => (
+                    <section className="mecip-section" key={section.title}>
+                      <h3>{section.title}</h3>
+                      <div className="patip-documents-grid">
+                        {section.files.map((file) => (
+                          <a key={`${section.title}-${file}`} href={`./mecip/${file}`} target="_blank" rel="noopener noreferrer" className="patip-document-link">
+                            <FileText size={18} />
+                            <span>{formatMecipTitle(file)}</span>
+                            <span className="gestion-pdf-tag">PDF</span>
+                          </a>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
                 </div>
               </div>
             )}
