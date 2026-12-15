@@ -2215,7 +2215,7 @@ export default function TransparenciaPage({
                     <Download size={15} /> Estructura y Cuadro de Personal Directivo 2026 (PDF)
                   </a>
                   <a
-                    href="https://informacionpublica.paraguay.gov.py/"
+                    href="https://informacionpublica.paraguay.gov.py/#!/solicitud/list"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-outline-navy"
