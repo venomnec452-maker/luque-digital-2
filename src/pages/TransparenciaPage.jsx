@@ -96,6 +96,16 @@ const ley5282DocumentGroups = [
   },
 ];
 
+const emptyComplaintForm = {
+  nombre: '',
+  cedula: '',
+  telefono: '',
+  email: '',
+  tipo: '',
+  barrio: '',
+  detalle: '',
+};
+
 const fonacideReports = [
   {
     year: '2024',
@@ -487,15 +497,7 @@ export default function TransparenciaPage({
   const [selectedOrdModal, setSelectedOrdModal] = useState(null);
   const [selectedResModal, setSelectedResModal] = useState(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [complaintForm, setComplaintForm] = useState({
-    nombre: '',
-    cedula: '',
-    telefono: '',
-    email: '',
-    tipo: 'Denuncia por Servicios',
-    barrio: 'Centro',
-    detalle: '',
-  });
+  const [complaintForm, setComplaintForm] = useState(emptyComplaintForm);
 
   // Las 16 Ordenanzas Oficiales de la Municipalidad de Luque almacenadas localmente en el repositorio
   const ordenanzas = [
@@ -1059,6 +1061,11 @@ export default function TransparenciaPage({
     setFormSubmitted(true);
   };
 
+  const startNewComplaint = () => {
+    setComplaintForm(emptyComplaintForm);
+    setFormSubmitted(false);
+  };
+
   return (
     <div className="subpage-view">
       <PageHero
@@ -1167,7 +1174,7 @@ export default function TransparenciaPage({
                       Se ha generado tu número de expediente de seguimiento: <strong>#LUQ-2026-{Math.floor(1000 + Math.random() * 9000)}</strong>.
                       Un funcionario de la Unidad de Transparencia se comunicará contigo vía correo o teléfono en un plazo máximo de 48 horas hábiles.
                     </p>
-                    <button className="btn btn-navy" onClick={() => setFormSubmitted(false)}>
+                    <button className="btn btn-navy" onClick={startNewComplaint}>
                       Cargar otra consulta o denuncia
                     </button>
                   </div>
@@ -1223,9 +1230,11 @@ export default function TransparenciaPage({
                       <div className="form-group">
                         <label>Tipo de Requerimiento</label>
                         <select
+                          required
                           value={complaintForm.tipo}
                           onChange={(e) => setComplaintForm({ ...complaintForm, tipo: e.target.value })}
                         >
+                          <option value="" disabled>Seleccioná el tipo de requerimiento</option>
                           <option>Denuncia por Servicios Públicos (Baches, Basura)</option>
                           <option>Reclamo por Tránsito o Estacionamiento</option>
                           <option>Denuncia sobre Conducta Funcional / Ética</option>
