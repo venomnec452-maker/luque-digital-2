@@ -26,6 +26,76 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 
+const ley5282DocumentGroups = [
+  {
+    title: 'Estructura orgánica y marco normativo',
+    documents: [
+      ['Manual de funciones y organigrama', './ley-5282/MANUAL-DE-FUNCIONES.pdf'],
+      ['Manual de Funciones', './ley-5282/02-Manual-de-Funciones-V3-2022.pdf'],
+      ['Constitución Nacional', './ley-5282/constitucion_nacional.pdf'],
+      ['Ley orgánica municipal', './ley-5282/ley_organica_municipal.pdf'],
+      ['Reglamento Interno de los Servidores Públicos de la Municipalidad de Luque', './ley-5282/REGLAM1.pdf'],
+    ],
+  },
+  {
+    title: 'Información institucional',
+    documents: [
+      ['Planilla', './ley-5282/PLANILLA.pdf'],
+      ['Plan Operativo Institucional', './ley-5282/PLAN-OPERATIVO-INSTITUCIONAL.pdf'],
+      ['Resolución Nº 425/2022', './ley-5282/RESOLUCION-No-425-2022.pdf'],
+      ['Plan Estratégico Institucional', './ley-5282/PLAN-ESTRATEGICO-INSTITUCIONAL-DE-LA-MUNI_opt.pdf'],
+      ['Plan Operativo Institucional (versión optimizada)', './ley-5282/PLAN-OPERATIVO-INSTITUCIONAL_optimize.pdf'],
+    ],
+  },
+  {
+    title: 'Informes de auditoría',
+    documents: [
+      ['Dictamen Tercer Cuatrimestre', './ley-5282/DICTAMEN-AUDITORIA-INTERNA-TERCER-CUATRIMESTRE.pdf'],
+      ['Dictamen Primer y Segundo Trimestre 2026 (12.05)', './ley-5282/CamScanner-16-11-2026-12.05.pdf'],
+      ['Dictamen Primer y Segundo Trimestre 2026 (12.11)', './ley-5282/CamScanner-16-11-2026-12.11.pdf'],
+    ],
+  },
+  {
+    title: 'Rendiciones mensuales 2024',
+    documents: Array.from({ length: 12 }, (_, index) => [
+      `Rendición ${index + 1}`,
+      `./ley-5282/Rendicion-Mensual-${index + 1}_2024.pdf`,
+    ]),
+  },
+  {
+    title: 'Rendiciones mensuales 2025',
+    documents: [
+      ['Rendición 1', './ley-5282/Rendicion-Mensual-1.pdf'],
+      ['Rendición 2', './ley-5282/Rendicion-Mensual-2.pdf'],
+      ['Rendición 3', './ley-5282/Rendicion-Mensual-3-2025.pdf'],
+      ['Rendición 4', './ley-5282/Rendicion-Mensual-4-2025.pdf'],
+      ...Array.from({ length: 8 }, (_, index) => [
+        `Rendición ${index + 5}`,
+        `./ley-5282/Rendicion-Mensual-${index + 5}-1.pdf`,
+      ]),
+    ],
+  },
+  {
+    title: 'Rendiciones mensuales 2026',
+    documents: Array.from({ length: 10 }, (_, index) => [
+      `Rendición ${index + 1}`,
+      `./ley-5282/Rendicion-Mensual-${index + 1}${index < 2 ? '-1' : ''}.pdf`,
+    ]),
+  },
+  {
+    title: 'Documentos complementarios',
+    documents: [
+      ['Dirección de Gestión Ambiental', './ley-5282/DIRECCION-DE-GESTION-AMBIENTAL.pdf'],
+      ['266 Consultoría, Asesorías e Investigaciones', './ley-5282/266-CONSULTORIA-ASESORIAS-E-INVESTIGACIONES.pdf'],
+      ['Informe Final de Consultoría 2022', './ley-5282/INFORME-FINAL-DE-CONS.2022_optimize.pdf'],
+      ['Estado de resultado hasta 2024', './ley-5282/ER_20241231.pdf'],
+      ['Estado de resultado hasta 2025', './ley-5282/ER_20251231.pdf'],
+      ['Dirección de Asuntos Jurídicos', './ley-5282/DIRECION-ASUNTOS-JURIDICO.pdf'],
+      ['Informe de gestión 2023–2024', './ley-5282/INFORME-DE-GESTION-2023-2024.pdf'],
+    ],
+  },
+];
+
 const fonacideReports = [
   {
     year: '2024',
@@ -355,6 +425,7 @@ export default function TransparenciaPage({
   const [showNominaPortal, setShowNominaPortal] = useState(defaultNominaView);
   const [nominaPeriodFilter, setNominaPeriodFilter] = useState('Todos');
   const [selectedNominaDoc, setSelectedNominaDoc] = useState(null);
+  const [selectedLey5282Doc, setSelectedLey5282Doc] = useState(null);
   const [showMecipPortal, setShowMecipPortal] = useState(defaultMecipView);
 
   useEffect(() => {
@@ -2536,6 +2607,87 @@ export default function TransparenciaPage({
                     <ExternalLink size={16} />
                   </a>
                 </div>
+
+                <section className="ley5282-documents" aria-labelledby="ley5282-documents-title">
+                  <div className="ley5282-documents-heading">
+                    <div>
+                      <span className="eyebrow-accent">DOCUMENTACIÓN LOCAL</span>
+                      <h3 id="ley5282-documents-title">Información pública disponible</h3>
+                    </div>
+                    <p>Consultá los documentos sin salir del portal municipal.</p>
+                  </div>
+
+                  <div className="ley5282-documents-groups">
+                    {ley5282DocumentGroups.map((group) => (
+                      <details key={group.title} className="ley5282-document-group">
+                        <summary>
+                          <span>{group.title}</span>
+                          <small>{group.documents.length} PDF{group.documents.length !== 1 ? 's' : ''}</small>
+                        </summary>
+                        <div className="ley5282-document-list">
+                          {group.documents.map(([title, url]) => (
+                            <button
+                              key={url}
+                              type="button"
+                              className="ley5282-document-button"
+                              onClick={() => setSelectedLey5282Doc({ title, url, group: group.title })}
+                            >
+                              <FileText size={18} aria-hidden="true" />
+                              <span>{title}</span>
+                              <Eye size={17} aria-hidden="true" />
+                            </button>
+                          ))}
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+
+                {selectedLey5282Doc && (
+                  <div
+                    className="resolucion-modal-backdrop"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="ley5282-pdf-modal-title"
+                    onClick={(event) => {
+                      if (event.target === event.currentTarget) setSelectedLey5282Doc(null);
+                    }}
+                  >
+                    <div className="resolucion-modal-container gestion-detail-modal">
+                      <div className="resolucion-modal-header">
+                        <div>
+                          <span className="document-category-badge">{selectedLey5282Doc.group}</span>
+                          <h3 id="ley5282-pdf-modal-title">{selectedLey5282Doc.title}</h3>
+                        </div>
+                        <button
+                          type="button"
+                          className="resolucion-modal-close"
+                          onClick={() => setSelectedLey5282Doc(null)}
+                          aria-label="Cerrar visor PDF"
+                        >
+                          <X size={20} />
+                        </button>
+                      </div>
+                      <div className="gestion-pdf-viewer-frame">
+                        <iframe
+                          src={selectedLey5282Doc.url}
+                          title={selectedLey5282Doc.title}
+                          style={{ width: '100%', height: '500px', border: 0, display: 'block' }}
+                        />
+                      </div>
+                      <div className="ley5282-modal-actions">
+                        <button type="button" className="btn btn-outline-dark" onClick={() => setSelectedLey5282Doc(null)}>
+                          <ArrowLeft size={15} />
+                          <span>Volver al listado</span>
+                        </button>
+                        <a href={selectedLey5282Doc.url} download className="btn btn-navy">
+                          <Download size={15} />
+                          <span>Descargar PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
