@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Search, ArrowUpRight, FileText } from 'lucide-react';
 import { services } from '../data/content.js';
+import { gestionesDirecciones } from '../data/gestionesData.js';
 
 const popularKeywords = [
   'Registro de conducir',
@@ -62,6 +63,44 @@ const matchesEveryTerm = (item, searchTerm) => {
   return words.every((word) => searchableText.includes(word));
 };
 
+const managementSearchItems = gestionesDirecciones.flatMap((direccion) =>
+  direccion.items.map((item) => ({
+    title: item.title,
+    type: direccion.shortTitle || direccion.title,
+    description: JSON.stringify(item),
+    href: `#gestiones-municipales/${item.id}`,
+  })),
+);
+
+const sourceRouteMap = [
+  ['BarriosPage', 'Barrios y compañías', '#barrios'],
+  ['EventosPage', 'Eventos y festividades', '#eventos'],
+  ['GestionesPage', 'Gestiones municipales', '#gestiones-municipales'],
+  ['GobiernoPage', 'Gobierno municipal', '#intendente'],
+  ['HistoriaPage', 'Historia de Luque', '#historia'],
+  ['LugaresHistoricosPage', 'Lugares históricos', '#lugares-historicos'],
+  ['MercadosFeriasPage', 'Mercados y ferias', '#mercados-ferias'],
+  ['RecreacionPage', 'Recreación y espacios públicos', '#recreacion'],
+  ['TransparenciaPage', 'Portal de Transparencia', '#ordenanzas-municipales'],
+  ['gestionesData', 'Gestiones municipales', '#gestiones-municipales'],
+  ['content.js', 'Inicio y trámites ciudadanos', '#inicio'],
+  ['App.jsx', 'Portal municipal de Luque', '#inicio'],
+];
+
+const portalSourceFiles = import.meta.glob(
+  ['../App.jsx', '../data/*.js', '../pages/*.jsx', '../components/*.jsx'],
+  { eager: true, query: '?raw', import: 'default' },
+);
+
+const completeContentIndex = Object.entries(portalSourceFiles)
+  .map(([path, content]) => {
+    const route = sourceRouteMap.find(([fragment]) => path.includes(fragment));
+    return route
+      ? { title: route[1], href: route[2], type: 'Contenido del portal', description: content }
+      : null;
+  })
+  .filter(Boolean);
+
 export default function SearchModal({ isOpen, onClose, onSelectService }) {
   const [searchTerm, setSearchTerm] = useState('');
   const inputRef = useRef(null);
@@ -104,6 +143,24 @@ export default function SearchModal({ isOpen, onClose, onSelectService }) {
 
   const matchingSections = cleanTerm
     ? portalSections.filter((section) => matchesEveryTerm(section, cleanTerm))
+    : [];
+
+  const matchingManagementItems = cleanTerm
+    ? managementSearchItems.filter((item) => matchesEveryTerm(item, cleanTerm))
+    : [];
+
+  const existingRoutes = new Set([
+    ...matchingSections.map((item) => item.href),
+    ...matchingDocs.map((item) => item.href),
+    ...matchingManagementItems.map((item) => item.href),
+  ]);
+
+  const matchingPageContent = cleanTerm
+    ? completeContentIndex.filter(
+      (item, index, items) => matchesEveryTerm(item, cleanTerm)
+        && !existingRoutes.has(item.href)
+        && items.findIndex((candidate) => candidate.href === item.href) === index,
+    )
     : [];
 
   return (
@@ -226,7 +283,43 @@ export default function SearchModal({ isOpen, onClose, onSelectService }) {
               </div>
             )}
 
-            {matchingSections.length === 0 && matchingDocs.length === 0 && matchingServices.length === 0 && (
+            {matchingManagementItems.length > 0 && (
+              <div className="results-group">
+                <span className="results-group-title">Gestiones municipales</span>
+                {matchingManagementItems.map((item) => (
+                  <a key={item.href} href={item.href} onClick={onClose} className="live-result-item">
+                    <div className="live-result-info">
+                      <FileText size={16} className="live-icon" />
+                      <div>
+                        <b>{item.title}</b>
+                        <small>{item.type}</small>
+                      </div>
+                    </div>
+                    <ArrowUpRight size={16} />
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {matchingPageContent.length > 0 && (
+              <div className="results-group">
+                <span className="results-group-title">Contenido del portal</span>
+                {matchingPageContent.map((item) => (
+                  <a key={item.href} href={item.href} onClick={onClose} className="live-result-item">
+                    <div className="live-result-info">
+                      <FileText size={16} className="live-icon" />
+                      <div>
+                        <b>{item.title}</b>
+                        <small>{item.type}</small>
+                      </div>
+                    </div>
+                    <ArrowUpRight size={16} />
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {matchingSections.length === 0 && matchingDocs.length === 0 && matchingServices.length === 0 && matchingManagementItems.length === 0 && matchingPageContent.length === 0 && (
               <div className="no-live-results">
                 <p>No se encontraron resultados para <strong>"{searchTerm}"</strong>.</p>
                 <small>Probá con términos como "licencia", "barrio", "ordenanza" o "presupuesto".</small>
